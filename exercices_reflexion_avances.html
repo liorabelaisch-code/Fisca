@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercices Réflexion Avancés — Corrigés Types</title>
+<style>
+  :root {
+    --term: #6c2eb9;
+    --navy: #1e3a5f;
+    --teal: #0f766e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12.5px; color: #1f2937; background: #f8fafc; line-height: 1.6; }
+  .page { max-width: 960px; margin: 0 auto; padding: 16px; }
+
+  .cover {
+    background: linear-gradient(135deg, #0f766e 0%, #1e3a5f 100%);
+    color: white; padding: 28px 32px; border-radius: 12px; margin-bottom: 20px;
+  }
+  .cover h1 { font-size: 23px; margin-bottom: 6px; }
+  .cover p { opacity: 0.85; font-size: 12px; margin-top: 4px; }
+
+  .cas-header {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--navy); color: white;
+    padding: 10px 16px; border-radius: 8px 8px 0 0; margin-top: 22px;
+  }
+  .cas-num { background: #f59e0b; color: #1f2937; font-weight: 900; font-size: 13px; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+  .cas-title { font-size: 14px; font-weight: 700; }
+  .cas-tag { background: rgba(255,255,255,0.15); padding: 2px 8px; border-radius: 10px; font-size: 10px; margin-left: auto; white-space: nowrap; }
+
+  .enonce { background: #fefce8; border: 1px solid #fde68a; border-top: none; padding: 14px; }
+  .enonce-title { font-size: 10px; text-transform: uppercase; font-weight: 700; color: #92400e; letter-spacing: 1px; margin-bottom: 6px; }
+
+  .corrige { background: white; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 8px 8px; padding: 14px; }
+  .corrige-title { font-size: 10px; text-transform: uppercase; font-weight: 700; color: #15803d; letter-spacing: 1px; margin-bottom: 8px; }
+
+  .schema {
+    background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 6px;
+    padding: 10px 14px; margin: 8px 0;
+  }
+  .schema-title { font-weight: 700; color: #0f766e; font-size: 11px; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .redac { background: #faf5ff; border-left: 4px solid #7c3aed; padding: 10px 14px; margin: 10px 0; border-radius: 0 6px 6px 0; }
+  .redac-title { font-size: 10px; text-transform: uppercase; font-weight: 700; color: #6c2eb9; letter-spacing: 1px; margin-bottom: 6px; }
+
+  .conclusion { background: #f0fdf4; border: 2px solid #22c55e; border-radius: 6px; padding: 10px 14px; margin-top: 10px; }
+  .conclusion-title { font-weight: 700; color: #15803d; margin-bottom: 6px; }
+
+  .warn { background: #fef2f2; border-left: 3px solid #ef4444; padding: 8px 12px; margin: 8px 0; border-radius: 0 4px 4px 0; }
+  .warn-title { font-weight: 700; color: #991b1b; font-size: 11px; }
+  .info { background: #eff6ff; border-left: 3px solid #3b82f6; padding: 8px 12px; margin: 8px 0; border-radius: 0 4px 4px 0; }
+  .info-title { font-weight: 700; color: #1e40af; font-size: 11px; margin-bottom: 3px; }
+
+  .versus {
+    display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px;
+    align-items: center; margin: 10px 0;
+  }
+  .vs-left { background: #fef2f2; border: 1px solid #fca5a5; border-radius: 6px; padding: 10px; }
+  .vs-right { background: #f0fdf4; border: 1px solid #86efac; border-radius: 6px; padding: 10px; }
+  .vs-mid { font-weight: 900; color: #6b7280; font-size: 16px; text-align: center; }
+  .vs-label { font-weight: 700; font-size: 11px; margin-bottom: 4px; }
+
+  .flowchart { margin: 10px 0; }
+  .flow-step {
+    display: flex; align-items: flex-start; gap: 10px; margin: 4px 0;
+  }
+  .flow-q {
+    background: #1e3a5f; color: white;
+    padding: 4px 10px; border-radius: 4px; font-size: 11px;
+    font-weight: 700; white-space: nowrap;
+  }
+  .flow-oui { color: #15803d; font-weight: 700; }
+  .flow-non { color: #dc2626; font-weight: 700; }
+  .flow-arrow { color: #9ca3af; font-size: 16px; line-height: 1.4; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin: 8px 0; }
+  th { background: var(--navy); color: white; padding: 6px 8px; text-align: left; }
+  td { padding: 5px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .td-win { color: #15803d; font-weight: 700; }
+  .td-lose { color: #dc2626; }
+
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 10px; font-weight: 700; margin: 1px; }
+  .pill-r { background: #fee2e2; color: #991b1b; }
+  .pill-g { background: #dcfce7; color: #166534; }
+  .pill-b { background: #dbeafe; color: #1e40af; }
+  .pill-y { background: #fef3c7; color: #92400e; }
+
+  .t { color: var(--term); font-weight: 700; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0; }
+  ul { padding-left: 18px; } li { margin: 2px 0; } p { margin: 4px 0; } hr { border: none; border-top: 1px solid #e2e8f0; margin: 10px 0; }
+
+  .index { background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; margin-bottom: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; }
+  .index-item { font-size: 11.5px; padding: 3px 0; border-bottom: 1px dashed #e2e8f0; }
+  .index-item span { color: #0f766e; font-weight: 700; }
+
+  @media print { body { background: white; } .page { padding: 6px; max-width: 100%; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="cover">
+  <h1>🧠 RÉFLEXION AVANCÉE — Nouveaux cas pratiques</h1>
+  <p>14 exercices inédits · Qualification, analyse, conseil · Zéro calcul ou quasi · Tout rédigé clé en main</p>
+  <p style="margin-top:4px">Thèmes : TVA (qualification · territorialité · coefficient) · IS (provisions · PV · régime mère-fille · déficits · rémunération excessive) · IR/Structures (BIC/BNC · SARL de famille · acte anormal)</p>
+</div>
+
+<div style="font-weight:700;color:#0f766e;margin-bottom:6px">Sommaire</div>
+<div class="index">
+  <div class="index-item"><span>CAS A</span> — Hors champ vs Exonération TVA (distinction fondamentale)</div>
+  <div class="index-item"><span>CAS B</span> — Territorialité TVA : prestation B2B internationale</div>
+  <div class="index-item"><span>CAS C</span> — Fait générateur vs Exigibilité : option débits</div>
+  <div class="index-item"><span>CAS D</span> — Coefficient de déduction (activité mixte)</div>
+  <div class="index-item"><span>CAS E</span> — Option TVA pour opérations exonérées</div>
+  <div class="index-item"><span>CAS F</span> — Provisions : déductibles ou non ?</div>
+  <div class="index-item"><span>CAS G</span> — PV sur titres : court terme ou long terme IS ?</div>
+  <div class="index-item"><span>CAS H</span> — Régime mère-fille : conditions et QPFC</div>
+  <div class="index-item"><span>CAS I</span> — Carry back vs carry forward : quelle option ?</div>
+  <div class="index-item"><span>CAS J</span> — Acte anormal de gestion</div>
+  <div class="index-item"><span>CAS K</span> — Rémunération excessive du dirigeant</div>
+  <div class="index-item"><span>CAS L</span> — Qualification BIC ou BNC ?</div>
+  <div class="index-item"><span>CAS M</span> — SARL de famille : IR ou IS ?</div>
+  <div class="index-item"><span>CAS N</span> — Livraison à soi-même (LASM)</div>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- CAS A — Hors champ vs Exonération TVA -->
+<!-- ===================================================== -->
+<div class="cas-header">
+  <div class="cas-num">CAS A</div>
+  <div class="cas-title">Hors champ vs Exonération TVA — La distinction fondamentale</div>
+  <div class="cas-tag">TVA · Qualification</div>
+</div>
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p>Qualifiez chacune des opérations suivantes (hors champ, exonérée, ou imposable) et expliquez les conséquences sur le <strong>droit à déduction</strong> de la TVA d'amont :</p>
+  <ul style="margin-top:6px">
+    <li><strong>(1)</strong> Un particulier vend son véhicule personnel d'occasion à un ami.</li>
+    <li><strong>(2)</strong> Un médecin généraliste facture une consultation à un patient.</li>
+    <li><strong>(3)</strong> Une entreprise française exporte des marchandises vers le Maroc.</li>
+    <li><strong>(4)</strong> Un propriétaire loue un appartement nu à un particulier.</li>
+    <li><strong>(5)</strong> Une société perçoit des dividendes de ses filiales.</li>
+    <li><strong>(6)</strong> Une école privée facture des cours de soutien scolaire.</li>
+  </ul>
+</div>
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type</div>
+
+  <div class="schema">
+    <div class="schema-title">Rappel — L'arbre de décision TVA</div>
+    <div class="flowchart">
+      <div class="flow-step"><div class="flow-q">Les 3 conditions cumulatives sont-elles réunies ?</div><div style="margin-left:8px"><span class="flow-non">NON</span> → <strong>HORS CHAMP</strong> → Pas de TVA, pas de droit à déduction</div></div>
+      <div class="flow-step"><div class="flow-q">La loi prévoit-elle une exonération ?</div><div style="margin-left:8px"><span class="flow-oui">OUI</span> → <strong>EXONÉRÉE</strong> → Pas de TVA, pas de déduction (sauf exports/intra-UE)<br><span class="flow-non">NON</span> → <strong>IMPOSABLE</strong> → TVA collectée + droit à déduction</div></div>
+    </div>
+    <p style="margin-top:6px;font-size:11px"><strong>Différence cruciale :</strong> Hors champ = l'opération ne rentre pas dans le système TVA. Exonérée = elle est dans le système mais la loi accorde une dispense. Dans les deux cas, pas de TVA facturée — mais <em>les exports et livraisons intra-UE B2B sont exonérés AVEC droit à déduction</em> (exception majeure).</p>
+  </div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Réponse type — Qualification de chaque opération</div>
+
+    <p><strong>(1) Vente de véhicule personnel par un particulier</strong></p>
+    <p>→ <span class="pill pill-r">HORS CHAMP</span> Car le particulier n'est pas un <span class="t">assujetti</span> agissant en tant que tel (pas d'activité économique habituelle et indépendante). La condition personnelle (art. 256 A CGI) n'est pas remplie. <strong>Conséquence :</strong> pas de TVA, pas de droit à déduction.</p>
+
+    <hr>
+    <p style="margin-top:6px"><strong>(2) Consultation médicale d'un médecin généraliste</strong></p>
+    <p>→ <span class="pill pill-y">EXONÉRÉE</span> Le médecin est un assujetti (activité économique, habituelle, indépendante). Les soins médicaux sont dans le champ, mais la loi les exonère expressément (art. 261, 4-1° CGI) au titre des soins à la personne. <strong>Conséquence :</strong> pas de TVA facturée, <em>pas de droit à déduction</em> sur la TVA des achats du médecin (instruments, matériel). Le médecin supporte donc la TVA de ses fournisseurs.</p>
+
+    <hr>
+    <p style="margin-top:6px"><strong>(3) Exportation vers le Maroc</strong></p>
+    <p>→ <span class="pill pill-y">EXONÉRÉE avec droit à déduction</span> (exception !) L'exportation est dans le champ TVA et soumise à la règle d'exonération des livraisons hors UE (art. 262, I CGI). <strong>Exception fondamentale :</strong> l'entreprise exportatrice conserve son droit à déduction de la TVA d'amont (sur ses achats). Justificatifs douaniers obligatoires (DAU export).</p>
+
+    <hr>
+    <p style="margin-top:6px"><strong>(4) Location nue d'un appartement à un particulier</strong></p>
+    <p>→ <span class="pill pill-y">EXONÉRÉE</span> La location nue (non meublée) à usage d'habitation est exonérée de TVA (art. 261 D CGI). Le bailleur est assujetti par principe mais l'exonération s'applique. <strong>Conséquence :</strong> pas de TVA facturée, pas de droit à déduction sur les travaux, honoraires de gestion… <em>Option possible</em> pour les locations à usage professionnel (pas d'habitation).</p>
+
+    <hr>
+    <p style="margin-top:6px"><strong>(5) Dividendes perçus de filiales</strong></p>
+    <p>→ <span class="pill pill-r">HORS CHAMP</span> La perception de dividendes ne constitue pas une "activité économique" au sens TVA : il n'y a pas de livraison de bien ni de prestation de service en contrepartie directe. Les dividendes résultent d'une détention de capital, non d'une prestation. <strong>Conséquence :</strong> les dividendes ne génèrent pas de TVA et n'ouvrent aucun droit à déduction sur les frais liés à la détention des participations.</p>
+
+    <hr>
+    <p style="margin-top:6px"><strong>(6) Cours de soutien scolaire par une école privée</strong></p>
+    <p>→ <span class="pill pill-y">EXONÉRÉE</span> L'enseignement dispensé par des établissements privés agréés est exonéré (art. 261, 4-4° CGI). Conditions : dispenser un enseignement scolaire, universitaire, technique ou professionnel, par des personnes de droit privé ayant reçu un agrément. <strong>Conséquence :</strong> pas de TVA sur les frais de scolarité, pas de droit à déduction sur les achats de l'école.</p>
+
+    <div class="conclusion" style="margin-top:10px">
+      <div class="conclusion-title">🎯 Tableau récapitulatif à mémoriser</div>
+      <table>
+        <tr><th>Statut</th><th>TVA facturée ?</th><th>Droit à déduction ?</th><th>Exemple</th></tr>
+        <tr><td><strong>Hors champ</strong></td><td class="td-lose">Non</td><td class="td-lose">Non</td><td>Particulier, dividendes, indemnités</td></tr>
+        <tr><td><strong>Exonérée (sans droit)</strong></td><td class="td-lose">Non</td><td class="td-lose">Non</td><td>Médecin, école, location nue habitation</td></tr>
+        <tr><td><strong>Exonérée (avec droit)</strong></td><td class="td-lose">Non</td><td class="td-win">OUI !</td><td>Export hors UE, livraison intra-UE B2B</td></tr>
+        <tr><td><strong>Imposable</strong></td><td class="td-win">Oui</td><td class="td-win">OUI</td><td>Vente de biens, prestations commerciales</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- CAS B — Territorialité TVA B2B international -->
+<!-- ===================================================== -->
+<div class="cas-header">
+  <div class="cas-num">CAS B</div>
+  <div class="cas-title">Territorialité TVA — Prestation de service internationale</div>
+  <div class="cas-tag">TVA · B2B · B2C</div>
+</div>
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p>La société française <strong>Conseil &amp; Co</strong> (assujettie TVA) réalise les opérations suivantes :</p>
+  <ul style="margin-top:6px">
+    <li><strong>(1)</strong> Prestation de conseil facturée à une entreprise allemande assujettie : 10 000 € HT</li>
+    <li><strong>(2)</strong> Prestation de conseil facturée à un particulier britannique (hors UE) : 5 000 €</li>
+    <li><strong>(3)</strong> Prestation de conseil facturée à un particulier français : 3 000 €</li>
+    <li><strong>(4)</strong> Formation professionnelle facturée à une entreprise espagnole assujettie</li>
+  </ul>
+  <p style="margin-top:6px"><strong>Question :</strong> Pour chaque opération, déterminez le pays d'imposition à la TVA, qui doit déclarer et payer, et quelle mention mettre sur la facture.</p>
+</div>
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type</div>
+
+  <div class="schema">
+    <div class="schema-title">Règle générale des prestations de services (art. 259 CGI)</div>
+    <div class="versus">
+      <div class="vs-left">
+        <div class="vs-label" style="color:#dc2626">B2B — Preneur assujetti</div>
+        Lieu d'imposition = <strong>pays du PRENEUR</strong><br>
+        Le preneur autoliquide dans son pays.<br>
+        Prestataire facture HT + mention "autoliquidation"<br>
+        N° TVA intracom du preneur obligatoire
+      </div>
+      <div class="vs-mid">VS</div>
+      <div class="vs-right">
+        <div class="vs-label" style="color:#15803d">B2C — Preneur non assujetti</div>
+        Lieu d'imposition = <strong>pays du PRESTATAIRE</strong><br>
+        Le prestataire collecte sa propre TVA.<br>
+        Exception services électroniques → OSS
+      </div>
+    </div>
+  </div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Réponse type — Opération par opération</div>
+
+    <p><strong>(1) Conseil → Entreprise allemande assujettie (B2B intra-UE)</strong></p>
+    <p>Règle B2B : lieu d'imposition = pays du preneur = <strong>Allemagne</strong>. Conseil &amp; Co facture <em>sans TVA française</em>. Mention obligatoire sur facture : <em>"Autoliquidation — article 283-2 CGI"</em> (ou équivalent). L'entreprise allemande autoliquide la TVA allemande chez elle et la déduit simultanément (opération neutre pour elle). Conseil &amp; Co doit déposer une <span class="t">DES</span> (Déclaration Européenne de Services) mensuelle.</p>
+
+    <hr>
+    <p style="margin-top:6px"><strong>(2) Conseil → Particulier britannique (B2C hors UE)</strong></p>
+    <p>Règle B2C générale : lieu d'imposition = pays du prestataire = <strong>France</strong> (Conseil &amp; Co collecte la TVA française). <em>Sauf</em> : le Royaume-Uni est hors UE depuis le Brexit. Pour les services B2C hors UE (art. 259 B CGI pour certains services intellectuels), le lieu peut être celui du preneur. En règle générale pour les prestations intellectuelles B2C hors UE : exonération possible. <strong>À vérifier selon la nature exacte du service</strong>. Si TVA française applicable → 20% sur 5 000 €.</p>
+
+    <hr>
+    <p style="margin-top:6px"><strong>(3) Conseil → Particulier français (B2C en France)</strong></p>
+    <p>Règle B2C : lieu d'imposition = pays du prestataire = <strong>France</strong>. Conseil &amp; Co doit facturer avec TVA française à 20%. 3 000 € HT + 600 € TVA = 3 600 € TTC.</p>
+
+    <hr>
+    <p style="margin-top:6px"><strong>(4) Formation professionnelle → Entreprise espagnole assujettie</strong></p>
+    <p>Règle B2B standard : lieu = pays du preneur = <strong>Espagne</strong>. Mais <em>attention à l'exception</em> : les activités de formation professionnelle peuvent être qualifiées de "services d'enseignement" → règle spécifique : lieu d'exécution physique si la formation a lieu en France. Si la formation se déroule en France → TVA française applicable même pour un client espagnol assujetti. Si en ligne ou en Espagne → règle B2B standard (Espagne).</p>
+
+    <div class="conclusion" style="margin-top:10px">
+      <div class="conclusion-title">🎯 Les exceptions à la règle générale à connaître</div>
+      <table>
+        <tr><th>Type de service</th><th>Règle spécifique</th></tr>
+        <tr><td>Services immobiliers</td><td>Lieu de l'immeuble (toujours)</td></tr>
+        <tr><td>Transports passagers</td><td>Lieu d'exécution physique</td></tr>
+        <tr><td>Activités culturelles, sportives, éducatives (B2C)</td><td>Lieu d'exécution physique</td></tr>
+        <tr><td>Services électroniques B2C (plateforme, streaming)</td><td>Pays du PRENEUR via OSS</td></tr>
+        <tr><td>Locations véhicule court terme (&lt; 30j)</td><td>Lieu de mise à disposition</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- CAS C — FG vs Exigibilité / Option débits -->
+<!-- ===================================================== -->
+<div class="cas-header">
+  <div class="cas-num">CAS C</div>
+  <div class="cas-title">Fait générateur vs Exigibilité — Option débits : conseiller ou non ?</div>
+  <div class="cas-tag">TVA · Trésorerie</div>
+</div>
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p>La <strong>SARL Conseil Expert</strong> réalise exclusivement des prestations de services. Elle a de nombreux clients qui paient avec des délais de 60 à 90 jours. Son comptable propose d'opter pour l'<strong>exigibilité aux débits</strong> (option débits TVA).</p>
+  <p style="margin-top:6px">Par ailleurs, un client lui commande une prestation le 10 mars. La prestation est achevée le 20 mars. La facture est envoyée le 1er avril. Le client paie le 15 mai.</p>
+  <p style="margin-top:6px"><strong>Questions :</strong> (1) Expliquez la différence entre fait générateur et exigibilité pour cette prestation. (2) L'option débits est-elle recommandée dans ce cas ? Argumentez.</p>
+</div>
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type</div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Réponse type</div>
+
+    <p><strong>Question 1 — FG vs Exigibilité sur la prestation :</strong></p>
+    <table>
+      <tr><th>Événement</th><th>Date</th><th>Signification</th></tr>
+      <tr><td>Commande</td><td>10 mars</td><td>Début de la relation — aucun effet fiscal TVA</td></tr>
+      <tr><td>Achèvement prestation</td><td>20 mars</td><td><span class="t">Fait générateur</span> : c'est l'événement qui rend l'opération taxable (art. 269 CGI). La loi applicable est celle du 20 mars.</td></tr>
+      <tr><td>Facturation</td><td>1er avril</td><td>Sans option débits : aucun effet sur l'exigibilité. Avec option débits : exigibilité en avril.</td></tr>
+      <tr><td>Encaissement</td><td>15 mai</td><td><strong>Sans option débits : <span class="t">exigibilité</span></strong> en mai. TVA à déclarer sur la CA3 de mai (déposée en juin).</td></tr>
+    </table>
+
+    <p style="margin-top:8px"><strong>Question 2 — L'option débits est-elle recommandée ?</strong></p>
+    <p>L'option débits aligne l'exigibilité sur la date de facturation (1er avril). Cela présente :</p>
+    <div class="versus" style="margin-top:6px">
+      <div class="vs-left">
+        <div class="vs-label" style="color:#dc2626">Inconvénient — Pour SARL Conseil Expert</div>
+        Avec des délais de paiement de 60-90 jours, l'option débits lui fait <strong>avancer la TVA</strong> : elle doit la reverser au Trésor en avril alors qu'elle n'encaissera qu'en mai ou plus tard. Impact trésorerie négatif.
+      </div>
+      <div class="vs-mid">VS</div>
+      <div class="vs-right">
+        <div class="vs-label" style="color:#15803d">Avantage — Pour les clients assujettis</div>
+        Les clients peuvent déduire la TVA <strong>dès la réception de la facture</strong> (avril) plutôt qu'en mai. Ils apprécieront l'option, surtout en fin d'exercice.
+      </div>
+    </div>
+
+    <div class="conclusion" style="margin-top:8px">
+      <div class="conclusion-title">🎯 Recommandation</div>
+      <p><strong>L'option débits n'est PAS recommandée</strong> pour la SARL Conseil Expert dans ce cas. Avec des délais clients de 60-90 jours, elle crée un problème de trésorerie systématique (TVA reversée avant encaissement). L'option est utile seulement si les clients la demandent pour leur propre optimisation fiscale, ou si la société a elle-même des délais fournisseurs courts. <strong>Règle :</strong> Option débits avantageuse pour les clients assujettis, désavantageuse pour la trésorerie du prestataire en cas de longs délais de paiement.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- CAS D — Coefficient de déduction activité mixte -->
+<!-- ===================================================== -->
+<div class="cas-header">
+  <div class="cas-num">CAS D</div>
+  <div class="cas-title">Coefficient de déduction — Activité mixte (taxable + exonérée)</div>
+  <div class="cas-tag">TVA · Coefficient</div>
+</div>
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p>La <strong>SAS Médi-Services</strong> exerce deux activités : des consultations médicales (exonérées TVA) pour 70% de son CA, et la vente de matériel médical (imposable à 20%) pour 30% de son CA. Elle achète un <strong>logiciel de gestion commun aux deux activités</strong>, facturé 10 000 € HT + 2 000 € TVA. Elle achète aussi une <strong>voiture de tourisme</strong> pour ses commerciaux.</p>
+  <p style="margin-top:6px"><strong>Question :</strong> Quelle TVA peut-elle déduire sur le logiciel ? Sur la voiture ?</p>
+</div>
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type</div>
+
+  <div class="schema">
+    <div class="schema-title">Rappel — Le coefficient de déduction (CD)</div>
+    <p><strong>CD = Coeff. d'assujettissement × Coeff. de taxation × Coeff. d'admission</strong></p>
+    <ul style="margin-top:4px">
+      <li><span class="t">Coeff. assujettissement</span> = proportion d'utilisation pour une activité dans le champ TVA (0 à 1)</li>
+      <li><span class="t">Coeff. taxation</span> = proportion des opérations ouvrant droit à déduction (0 à 1)</li>
+      <li><span class="t">Coeff. admission</span> = fixé par la loi — 0 pour certaines dépenses expressément exclues</li>
+    </ul>
+  </div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Réponse type</div>
+
+    <p><strong>Sur le logiciel de gestion :</strong></p>
+    <ul>
+      <li>Coeff. assujettissement : utilisé pour les deux activités, toutes deux exercées par un assujetti. = <strong>1</strong></li>
+      <li>Coeff. taxation : 30% du CA correspond à des opérations taxables (vente matériel), 70% à des opérations exonérées sans droit (consultations). = <strong>0,30</strong></li>
+      <li>Coeff. admission : logiciel de gestion, aucune exclusion légale. = <strong>1</strong></li>
+    </ul>
+    <p><strong>CD = 1 × 0,30 × 1 = 0,30</strong></p>
+    <p>TVA déductible sur logiciel = 2 000 € × 0,30 = <strong>600 €</strong>. Les 1 400 € restants sont une charge définitive.</p>
+
+    <hr>
+
+    <p style="margin-top:8px"><strong>Sur la voiture de tourisme :</strong></p>
+    <ul>
+      <li>Coeff. admission : la TVA sur les véhicules de tourisme est <strong>expressément exclue</strong> par la loi (art. 206 ann. II CGI). Coeff. admission = <strong>0</strong></li>
+    </ul>
+    <p><strong>CD = X × X × 0 = 0</strong></p>
+    <p>TVA déductible sur la voiture de tourisme = <strong>0 €</strong>, quelle que soit son utilisation professionnelle. C'est une exclusion légale absolue.</p>
+
+    <div class="conclusion" style="margin-top:8px">
+      <div class="conclusion-title">🎯 À retenir</div>
+      <p>Le coefficient d'admission est le "filtre final" qui peut rendre toute déduction impossible même si les autres coefficients sont favorables. Les exclusions légales principales : véhicules de tourisme (achat, location, entretien), logement, cadeaux &gt;73€. Sur les véhicules utilitaires (camionnettes, fourgons) : coefficient admission = 1.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- CAS E — Option TVA pour opérations exonérées -->
+<!-- ===================================================== -->
+<div class="cas-header">
+  <div class="cas-num">CAS E</div>
+  <div class="cas-title">Option TVA pour des opérations normalement exonérées — Quand et pourquoi ?</div>
+  <div class="cas-tag">TVA · Option</div>
+</div>
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p><strong>M. Carré</strong> est propriétaire d'un local commercial qu'il loue à une SARL. Par défaut, cette location nue à usage professionnel est exonérée de TVA. Son agent immobilier lui suggère d'<strong>opter pour la TVA</strong>. M. Carré vient de faire réaliser d'importants <strong>travaux de rénovation (80 000 € HT + 16 000 € TVA)</strong>.</p>
+  <p style="margin-top:6px"><strong>Question :</strong> En quoi consiste l'option TVA ? Est-elle intéressante pour M. Carré ? Quelles sont les contraintes ?</p>
+</div>
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type</div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Réponse type</div>
+    <p>Par défaut, les <strong>locations nues d'immeubles</strong> sont exonérées de TVA (art. 261 D CGI). Cette exonération a une conséquence importante : le bailleur ne peut pas récupérer la TVA payée sur ses dépenses (travaux, honoraires, équipements).</p>
+
+    <p style="margin-top:6px"><strong>L'option TVA (art. 260, 2° CGI) :</strong> Pour les <em>locations à usage professionnel</em> (pas d'habitation), le bailleur peut opter volontairement pour assujettir ses loyers à la TVA. Il facture alors ses loyers avec TVA à 20% et, en contrepartie, <strong>récupère la TVA sur toutes ses dépenses liées à l'immeuble</strong> (travaux, entretien, gestion…).</p>
+
+    <p style="margin-top:6px"><strong>Dans le cas de M. Carré, l'option est très avantageuse :</strong></p>
+    <ul>
+      <li>Sans option : les 16 000 € de TVA sur travaux sont une charge définitive.</li>
+      <li>Avec option : M. Carré récupère les <strong>16 000 € de TVA</strong> sur ses travaux (crédit de TVA ou remboursement).</li>
+      <li>Le loyer sera facturé avec TVA, mais la SARL locataire (assujettie) la récupérera elle aussi → opération neutre pour elle.</li>
+    </ul>
+
+    <div class="warn" style="margin-top:8px">
+      <div class="warn-title">⚠️ Contraintes de l'option</div>
+      <ul>
+        <li>Engagement de 5 ans minimum (renouvelable tacitement)</li>
+        <li>Option par immeuble (ou par lot) — elle peut être globale ou sélective</li>
+        <li>Option uniquement possible si le <em>locataire est assujetti à la TVA</em> (B2B professionnel) — impossible pour un locataire particulier ou exonéré</li>
+        <li>Si le bien est vendu ou la location cesse avant 20 ans : régularisation de la TVA déduite sur les immobilisations (TVA sur travaux × fraction restante / 20)</li>
+      </ul>
+    </div>
+
+    <div class="conclusion" style="margin-top:8px">
+      <div class="conclusion-title">🎯 Conclusion</div>
+      <p><strong>L'option TVA est fortement recommandée</strong> pour M. Carré : elle lui permet de récupérer 16 000 € de TVA sur ses travaux, sans impact négatif pour son locataire professionnel. L'option est toujours pertinente lorsque le bailleur engage des dépenses importantes (travaux, rénovation) et que le locataire est assujetti à la TVA.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- CAS F — Provisions déductibles ou non -->
+<!-- ===================================================== -->
+<div class="cas-header">
+  <div class="cas-num">CAS F</div>
+  <div class="cas-title">Provisions — Déductibles fiscalement ou non ?</div>
+  <div class="cas-tag">IS · Résultat fiscal</div>
+</div>
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p>À la clôture de l'exercice, la SARL <strong>Bâti-Pro</strong> a comptabilisé les provisions suivantes. Pour chacune, indiquez si elle est déductible fiscalement et justifiez :</p>
+  <ul style="margin-top:6px">
+    <li><strong>(1)</strong> Provision pour dépréciation d'une créance client (client en procédure de sauvegarde) : 8 000 €</li>
+    <li><strong>(2)</strong> Provision pour hausse des prix des matières premières : 15 000 €</li>
+    <li><strong>(3)</strong> Provision pour licenciement d'un salarié (procédure engagée, lettre de licenciement envoyée) : 5 000 €</li>
+    <li><strong>(4)</strong> Provision pour pertes d'exploitation futures (marché difficile prévu) : 20 000 €</li>
+    <li><strong>(5)</strong> Provision pour indemnité de congés payés : 3 000 €</li>
+    <li><strong>(6)</strong> Provision pour dépréciation de titres de participation (filiale en perte) : 12 000 €</li>
+  </ul>
+</div>
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type</div>
+
+  <div class="schema">
+    <div class="schema-title">Rappel — Conditions de déductibilité d'une provision (art. 39, 1-5° CGI)</div>
+    <p>Une provision est déductible si : <strong>(1)</strong> La perte ou charge est nettement précisée (individualisée). <strong>(2)</strong> L'événement la rendant probable est survenu durant l'exercice. <strong>(3)</strong> Elle n'est pas expressément exclue par la loi.</p>
+  </div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Réponse type</div>
+    <table>
+      <tr><th>#</th><th>Provision</th><th>Déductible ?</th><th>Justification</th></tr>
+      <tr>
+        <td>(1)</td><td>Dépréciation créance client (procédure sauvegarde)</td>
+        <td class="td-win">✅ OUI</td>
+        <td>Perte précise (client identifié, 8 000 €) + événement probable survenu (procédure ouverte). Toutes conditions réunies. Reprise imposable si la créance est finalement recouvrée.</td>
+      </tr>
+      <tr>
+        <td>(2)</td><td>Hausse des prix des matières premières</td>
+        <td class="td-lose">❌ NON</td>
+        <td>Expressément exclue par la loi. La provision pour hausse des prix est une des exclusions légales explicites. Elle correspond à un risque futur et général, non à une perte individualisée.</td>
+      </tr>
+      <tr>
+        <td>(3)</td><td>Licenciement (lettre envoyée)</td>
+        <td class="td-win">✅ OUI</td>
+        <td>Charge précise (indemnité de licenciement) + événement survenu durant l'exercice (procédure engagée, lettre envoyée). L'obligation est née. Déductible.</td>
+      </tr>
+      <tr>
+        <td>(4)</td><td>Pertes d'exploitation futures</td>
+        <td class="td-lose">❌ NON</td>
+        <td>Expressément exclue. Les provisions pour pertes d'exploitation sont refusées car elles ne correspondent pas à une perte précise sur un élément identifié. Elles représentent un risque général d'activité.</td>
+      </tr>
+      <tr>
+        <td>(5)</td><td>Indemnité de congés payés</td>
+        <td class="td-win">✅ OUI</td>
+        <td>Charge de personnel précise (droits acquis par les salariés), survenue durant l'exercice. Déductible fiscalement comme en comptabilité.</td>
+      </tr>
+      <tr>
+        <td>(6)</td><td>Dépréciation titres de participation (filiale en perte)</td>
+        <td class="td-lose">❌ NON</td>
+        <td>Les provisions pour dépréciation de <em>titres de participation</em> sont expressément non déductibles à l'IS (art. 39, 1-5° CGI). La fiscalité traite ces titres sous le régime des plus-values long terme à la cession — pas en cours d'exercice.</td>
+      </tr>
+    </table>
+
+    <div class="conclusion" style="margin-top:8px">
+      <div class="conclusion-title">🎯 Les 4 provisions jamais déductibles à mémoriser</div>
+      <ul>
+        <li>Provisions pour pertes d'exploitation</li>
+        <li>Provisions pour hausse des prix</li>
+        <li>Provisions pour dépréciation de <strong>titres de participation</strong> (à l'IS)</li>
+        <li>Provisions constituées en franchise d'impôt (régimes spéciaux)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- CAS G — PV titres court terme vs long terme IS -->
+<!-- ===================================================== -->
+<div class="cas-header">
+  <div class="cas-num">CAS G</div>
+  <div class="cas-title">Plus-values professionnelles IS — Quand vendre pour optimiser ?</div>
+  <div class="cas-tag">IS · Plus-values</div>
+</div>
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p>La <strong>SA Groupe Invest</strong> détient deux participations dans des filiales :</p>
+  <ul style="margin-top:6px">
+    <li><strong>Filiale A</strong> : 15% du capital, acquis il y a <strong>18 mois</strong>. PV de cession estimée : 200 000 €</li>
+    <li><strong>Filiale B</strong> : 8% du capital, acquis il y a <strong>3 ans</strong>. PV de cession estimée : 150 000 €</li>
+  </ul>
+  <p>Son directeur financier veut céder les deux participations ce mois-ci pour lever des fonds.</p>
+  <p style="margin-top:6px"><strong>Question :</strong> Quel est le régime fiscal applicable à chaque cession ? Faut-il reporter la cession de la Filiale A ? Conseillez.</p>
+</div>
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type</div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Réponse type</div>
+
+    <p>À l'IS, les <strong>plus-values professionnelles</strong> sont par principe soumises au taux normal d'IS (25%). Mais un régime très favorable existe pour les <span class="t">titres de participation</span> : l'<strong>exonération des plus-values à long terme</strong> sur cessions de titres détenus depuis plus de <strong>2 ans</strong> (art. 219-I-a quinquies CGI).</p>
+
+    <table style="margin-top:8px">
+      <tr><th>Participation</th><th>Durée détention</th><th>Régime</th><th>Imposition</th></tr>
+      <tr>
+        <td>Filiale A (15%, 18 mois)</td>
+        <td class="td-lose">18 mois &lt; 2 ans</td>
+        <td>Court terme — taux normal IS</td>
+        <td class="td-lose">200 000 € × 25% = <strong>50 000 € d'IS</strong></td>
+      </tr>
+      <tr>
+        <td>Filiale B (8%, 3 ans)</td>
+        <td class="td-win">3 ans &gt; 2 ans ✓</td>
+        <td>Long terme — exonération (sauf QPFC 12%)</td>
+        <td class="td-win">QPFC : 150 000 × 12% = 18 000 € × 25% = <strong>4 500 €</strong> seulement</td>
+      </tr>
+    </table>
+
+    <p style="margin-top:8px"><strong>Conseil sur la Filiale A :</strong> Si la cession peut être reportée de 6 mois (jusqu'au dépassement des 2 ans de détention), la PV de 200 000 € sera pratiquement exonérée (seule la <span class="t">QPFC</span> de 12% sera réintégrée → IS de 200 000 × 12% × 25% = 6 000 € au lieu de 50 000 €). <strong>Économie potentielle : 44 000 €.</strong></p>
+
+    <div class="warn" style="margin-top:8px">
+      <div class="warn-title">⚠️ Condition : titres de participation</div>
+      <p>L'exonération s'applique uniquement aux <strong>titres de participation</strong> (≥ 5% du capital + droits de vote, comptabilisés en titres de participation). Les simples titres de placement ne bénéficient pas de ce régime — ils restent au taux normal quelle que soit la durée.</p>
+    </div>
+
+    <div class="conclusion" style="margin-top:8px">
+      <div class="conclusion-title">🎯 Recommandation</div>
+      <p><strong>Reporter impérativement la cession de la Filiale A de 6 mois.</strong> L'économie fiscale (44 000 €) justifie largement ce délai. La Filiale B peut être cédée immédiatement avec une charge fiscale minimale (4 500 €). Pour la QPFC 12%, elle représente la "quote-part de frais et charges" réputée engagée pour gérer ces participations — réintégrée au taux normal.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- CAS H — Régime mère-fille : conditions -->
+<!-- ===================================================== -->
+<div class="cas-header">
+  <div class="cas-num">CAS H</div>
+  <div class="cas-title">Régime mère-fille — Le régime s'applique-t-il ? Quel est l'intérêt ?</div>
+  <div class="cas-tag">IS · Groupe</div>
+</div>
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p>La <strong>SA Holding Nord</strong> (soumise à l'IS, taux normal) détient des participations dans plusieurs sociétés. Elle reçoit les dividendes suivants :</p>
+  <ul style="margin-top:6px">
+    <li><strong>Filiale X :</strong> participation de 8%, détenue depuis 3 ans, titres en pleine propriété. Dividendes : 100 000 €</li>
+    <li><strong>Filiale Y :</strong> participation de 3%, détenue depuis 5 ans. Dividendes : 50 000 €</li>
+    <li><strong>Filiale Z :</strong> participation de 10%, détenue depuis 1 an. Dividendes : 80 000 €</li>
+  </ul>
+  <p style="margin-top:6px"><strong>Question :</strong> Pour chaque filiale, le régime mère-fille s'applique-t-il ? Calculez l'IS économisé par rapport au régime de droit commun.</p>
+</div>
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type</div>
+
+  <div class="schema">
+    <div class="schema-title">Rappel — Conditions cumulatives du régime mère-fille (art. 145 CGI)</div>
+    <ul>
+      <li>Mère et fille toutes deux soumises à l'IS au taux normal</li>
+      <li>Participation <strong>≥ 5%</strong> du capital de la filiale</li>
+      <li>Titres détenus en <strong>pleine propriété ou nue-propriété</strong></li>
+      <li>Engagement de conservation : <strong>2 ans minimum</strong></li>
+      <li>Option exercée annuellement (mention dans la déclaration)</li>
+    </ul>
+    <p style="margin-top:4px"><strong>Effet :</strong> dividendes exonérés sauf réintégration de la <span class="t">QPFC (Quote-Part de Frais et Charges)</span> = 5% des dividendes, imposée au taux normal.</p>
+  </div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Réponse type</div>
+    <table>
+      <tr><th>Filiale</th><th>% détenus</th><th>Durée</th><th>Régime mère-fille ?</th><th>IS si droit commun</th><th>IS avec régime</th></tr>
+      <tr>
+        <td>Filiale X</td><td class="td-win">8% ≥ 5% ✓</td><td class="td-win">3 ans ≥ 2 ans ✓</td>
+        <td class="td-win">✅ S'applique</td>
+        <td>100 000 × 25% = 25 000 €</td>
+        <td>QPFC : 100 000 × 5% = 5 000 × 25% = <strong>1 250 €</strong></td>
+      </tr>
+      <tr>
+        <td>Filiale Y</td><td class="td-lose">3% &lt; 5% ✗</td><td class="td-win">5 ans ✓</td>
+        <td class="td-lose">❌ Ne s'applique pas</td>
+        <td>50 000 × 25% = <strong>12 500 €</strong></td>
+        <td>12 500 € (droit commun)</td>
+      </tr>
+      <tr>
+        <td>Filiale Z</td><td class="td-win">10% ≥ 5% ✓</td><td class="td-lose">1 an &lt; 2 ans ✗</td>
+        <td class="td-lose">❌ Ne s'applique pas encore</td>
+        <td>80 000 × 25% = <strong>20 000 €</strong></td>
+        <td>20 000 € (mais dans 1 an, le régime sera applicable)</td>
+      </tr>
+    </table>
+
+    <div class="conclusion" style="margin-top:8px">
+      <div class="conclusion-title">🎯 Synthèse et conseil</div>
+      <p>Grâce au régime mère-fille, SA Holding Nord économise <strong>23 750 €</strong> sur les dividendes de Filiale X (25 000 – 1 250). Pour Filiale Y (3%), il faudrait augmenter la participation à 5% pour bénéficier du régime. Pour Filiale Z (1 an), attendre simplement 1 an de plus avant de distribuer des dividendes — le régime sera alors applicable.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- CAS I — Carry back vs carry forward -->
+<!-- ===================================================== -->
+<div class="cas-header">
+  <div class="cas-num">CAS I</div>
+  <div class="cas-title">Report de déficit IS — Carry back ou carry forward ?</div>
+  <div class="cas-tag">IS · Déficit</div>
+</div>
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p>La <strong>SA Techno</strong> a réalisé les résultats suivants :</p>
+  <ul style="margin-top:6px">
+    <li>Exercice N-1 : bénéfice imposable de <strong>400 000 €</strong>, IS payé = 100 000 €</li>
+    <li>Exercice N : déficit fiscal de <strong>600 000 €</strong></li>
+    <li>Exercice N+1 : bénéfice prévisionnel de <strong>800 000 €</strong></li>
+  </ul>
+  <p style="margin-top:6px"><strong>Question :</strong> Expliquez les deux options de report de déficit disponibles et conseillez la SA Techno sur la stratégie à adopter.</p>
+</div>
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type</div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Réponse type</div>
+    <div class="versus" style="margin-top:6px">
+      <div class="vs-left">
+        <div class="vs-label" style="color:#1e40af">Report en AVANT (carry forward)</div>
+        <strong>Principe :</strong> imputer le déficit N sur les bénéfices futurs.<br><br>
+        <strong>Plafond :</strong> 1 M€ + 50% de la fraction du bénéfice dépassant 1 M€<br><br>
+        <strong>Durée :</strong> illimitée<br><br>
+        <strong>Application N+1 (bénéfice 800 000 €) :</strong><br>
+        Imputable : 1 M€ → mais bénéfice n'est que 800 000 €<br>
+        → Tout le bénéfice effacé : base IS = 0<br>
+        Solde déficit reportable : 600 000 – 800 000 = 200 000 € (reste pour N+2)
+        <span style="color:#dc2626">Attendre N+1 pour bénéficier</span>
+      </div>
+      <div class="vs-mid">VS</div>
+      <div class="vs-right">
+        <div class="vs-label" style="color:#15803d">Report en ARRIÈRE (carry back)</div>
+        <strong>Principe :</strong> imputer le déficit N sur le bénéfice N-1 déjà imposé.<br><br>
+        <strong>Plafond :</strong> 1 M€ max, 1 seul exercice précédent<br><br>
+        <strong>Effet immédiat :</strong> génère une <strong>créance sur l'État</strong><br><br>
+        <strong>Application ici :</strong><br>
+        Déficit imputé sur N-1 : min(600 000, 400 000, 1 M€) = 400 000 €<br>
+        Créance État : 400 000 × 25% = <strong>100 000 €</strong><br>
+        Remboursable dans 5 ans ou imputable sur IS futurs<br>
+        <span style="color:#15803d">Trésorerie immédiate disponible</span>
+      </div>
+    </div>
+
+    <div class="conclusion" style="margin-top:10px">
+      <div class="conclusion-title">🎯 Recommandation pour SA Techno</div>
+      <p><strong>Le carry back est conseillé</strong> dans ce cas, pour deux raisons :</p>
+      <ul>
+        <li><strong>Trésorerie immédiate :</strong> le carry back génère une créance de 100 000 € sur l'État, utilisable immédiatement en compensation d'IS futurs (ou remboursée après 5 ans). Le carry forward ne génère pas de flux de trésorerie immédiat.</li>
+        <li><strong>IS N+1 :</strong> même avec le carry forward, l'IS de N+1 sera nul (bénéfice 800 000 € effacé par le déficit). Le solde de déficit (200 000 €) reste reportable.</li>
+      </ul>
+      <p style="margin-top:4px"><strong>Limite :</strong> le carry back est plafonné à 400 000 € (bénéfice N-1) et 1 M€ par exercice. L'excédent de déficit (200 000 €) sera reporté en avant sur N+2 et suivants.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- CAS J — Acte anormal de gestion -->
+<!-- ===================================================== -->
+<div class="cas-header">
+  <div class="cas-num">CAS J</div>
+  <div class="cas-title">Acte anormal de gestion — Cette charge est-elle déductible ?</div>
+  <div class="cas-tag">IS · Déductibilité</div>
+</div>
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p>M. Girard est gérant et associé majoritaire de la <strong>SARL Girard Industries</strong>. Sur l'exercice, la SARL a comptabilisé les opérations suivantes. Pour chacune, indiquez si elle constitue un acte anormal de gestion entraînant une réintégration fiscale :</p>
+  <ul style="margin-top:6px">
+    <li><strong>(1)</strong> La SARL a prêté 50 000 € à M. Girard à titre personnel, <strong>sans intérêts</strong>.</li>
+    <li><strong>(2)</strong> La SARL a pris en charge la <strong>scolarité des enfants de M. Girard</strong> (3 000 €).</li>
+    <li><strong>(3)</strong> La SARL a renoncé à facturer une prestation à un client en difficulté financière (<strong>abandon de créance commerciale</strong> de 10 000 €).</li>
+    <li><strong>(4)</strong> La SARL a acheté un <strong>tableau de peinture</strong> exposé dans son hall d'accueil pour valoriser l'image de la société (2 000 €).</li>
+    <li><strong>(5)</strong> La SARL a versé une <strong>prime exceptionnelle</strong> à M. Girard de 80 000 € pour une année "record".</li>
+  </ul>
+</div>
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type</div>
+
+  <div class="schema">
+    <div class="schema-title">Définition — Acte anormal de gestion</div>
+    <p>Un <span class="t">acte anormal de gestion</span> est un acte qui met une dépense ou une perte à la charge de la société sans être justifié par l'intérêt de l'exploitation — généralement parce qu'il profite à un associé ou dirigeant. La charge correspondante est non déductible et réintégrée au résultat fiscal.</p>
+  </div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Réponse type</div>
+    <table>
+      <tr><th>#</th><th>Opération</th><th>Qualification</th><th>Conséquence fiscale</th></tr>
+      <tr>
+        <td>(1)</td><td>Prêt sans intérêts au gérant</td>
+        <td class="td-lose">Acte anormal ✗</td>
+        <td>En accordant un prêt sans intérêts à son gérant, la SARL renonce à un produit (les intérêts qu'un tiers lui aurait payés). Le manque à gagner est réintégré comme produit fictif dans le résultat fiscal. La SARL aurait dû percevoir des intérêts au taux de marché.</td>
+      </tr>
+      <tr>
+        <td>(2)</td><td>Prise en charge scolarité enfants</td>
+        <td class="td-lose">Acte anormal + avantage en nature ✗</td>
+        <td>Charge personnelle du gérant prise en charge par la société = double anomalie : non déductible IS + constitue un avantage en nature imposable à l'IR chez M. Girard (catégorie TS/Art.62).</td>
+      </tr>
+      <tr>
+        <td>(3)</td><td>Abandon de créance commerciale</td>
+        <td class="td-win">Normal si justifié ✓</td>
+        <td>Un abandon de créance à caractère <em>commercial</em> (pour sauvegarder un client, éviter une perte de chiffre d'affaires) est déductible à l'IS. Il faut que la relation commerciale justifie l'abandon (client important, marché à préserver). À documenter soigneusement.</td>
+      </tr>
+      <tr>
+        <td>(4)</td><td>Achat d'un tableau pour le hall</td>
+        <td class="td-win">Normal ✓ (sous conditions)</td>
+        <td>L'achat d'œuvres d'art exposées dans les locaux à des fins d'image professionnelle est en principe admis. Déductible si lien avec l'activité (valorisation de l'image, accueil clients). Immobilisation amortissable sous conditions fiscales spécifiques.</td>
+      </tr>
+      <tr>
+        <td>(5)</td><td>Prime exceptionnelle de 80 000 €</td>
+        <td class="td-lose">Potentiellement excessive ✗ (partielle)</td>
+        <td>La rémunération du dirigeant est déductible si elle correspond à un travail effectif et n'est pas excessive par rapport aux fonctions. 80 000 € de prime seule peut être jugée excessive par l'administration si la rémunération totale dépasse ce que le marché rémunère pour ces fonctions. La partie "excessive" est réintégrée. Charge à la SARL de justifier.</td>
+      </tr>
+    </table>
+    <div class="conclusion" style="margin-top:8px">
+      <div class="conclusion-title">🎯 À retenir sur l'acte anormal de gestion</div>
+      <p>L'administration peut remettre en cause toute décision de gestion qui appauvrit la société au profit d'un tiers (associé, dirigeant, tiers lié) sans contrepartie normale. Le test : <em>"Un dirigeant raisonnable, agissant dans l'intérêt de la société, aurait-il pris cette décision ?"</em> Si non → acte anormal.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- CAS K — Rémunération excessive du dirigeant -->
+<!-- ===================================================== -->
+<div class="cas-header">
+  <div class="cas-num">CAS K</div>
+  <div class="cas-title">Rémunération du dirigeant — Déductible ? Excessive ?</div>
+  <div class="cas-tag">IS · Dirigeant</div>
+</div>
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p>M. Blanc, président de la <strong>SAS Blanc Tech</strong> (CA 500 000 €, 5 salariés), se verse une rémunération annuelle de <strong>350 000 €</strong>. La SAS est à l'IS. L'administration fiscale conteste cette rémunération lors d'un contrôle, estimant qu'elle est excessive.</p>
+  <p style="margin-top:6px"><strong>Question :</strong> Quels sont les critères de déductibilité d'une rémunération de dirigeant à l'IS ? Quels arguments peut avancer M. Blanc ? Que risque-t-il ?</p>
+</div>
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type</div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Réponse type</div>
+    <p>La rémunération du dirigeant d'une société à l'IS est déductible du résultat fiscal à condition de remplir <strong>deux conditions cumulatives</strong> :</p>
+    <ul>
+      <li><strong>Contrepartie d'un travail effectif :</strong> le dirigeant doit réellement exercer des fonctions dans la société (gestion, développement, direction opérationnelle). Pas de rémunération sans prestation.</li>
+      <li><strong>Caractère non excessif :</strong> la rémunération doit être raisonnable au regard des fonctions exercées, des résultats de la société et des pratiques du secteur.</li>
+    </ul>
+
+    <p style="margin-top:8px"><strong>Critères d'appréciation du "non-excessif" :</strong></p>
+    <ul>
+      <li>Taille de la société (CA, effectifs) → une SAS avec 500 000 € de CA et 5 salariés rend 350 000 € de rémunération difficile à justifier</li>
+      <li>Résultats financiers de la société</li>
+      <li>Rémunérations pratiquées dans le secteur pour des fonctions similaires</li>
+      <li>Rapport rémunération / résultat avant rémunération</li>
+    </ul>
+
+    <p style="margin-top:8px"><strong>Arguments de M. Blanc :</strong></p>
+    <ul>
+      <li>Démontrer son implication opérationnelle (contrats signés, développement commercial)</li>
+      <li>Produire des comparaisons de marché (études salariales, offres d'emploi équivalentes)</li>
+      <li>Justifier par les résultats exceptionnels de la société</li>
+      <li>Produire un procès-verbal d'assemblée approuvant la rémunération</li>
+    </ul>
+
+    <div class="warn" style="margin-top:8px">
+      <div class="warn-title">⚠️ Double pénalité en cas de rémunération excessive</div>
+      <ul>
+        <li><strong>Au niveau IS société :</strong> la fraction jugée excessive est réintégrée → augmentation du résultat imposable → IS supplémentaire + intérêts de retard + majorations</li>
+        <li><strong>Au niveau IR dirigeant :</strong> la rémunération reste imposable en totalité chez M. Blanc (catégorie TS) — il n'y a pas de restitution de l'IR</li>
+      </ul>
+    </div>
+
+    <div class="conclusion" style="margin-top:8px">
+      <div class="conclusion-title">🎯 Conclusion</div>
+      <p>La rémunération de 350 000 € pour un CA de 500 000 € représente 70% du CA → très difficile à justifier. M. Blanc devra apporter des preuves solides. Sans justification, l'administration réintégrera la partie jugée excessive (probablement au-delà de 150 000-200 000 €). Préventif : faire approuver la rémunération en AGO (Assemblée Générale Ordinaire) et se benchmarker sur les rémunérations du secteur.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- CAS L — Qualification BIC ou BNC -->
+<!-- ===================================================== -->
+<div class="cas-header">
+  <div class="cas-num">CAS L</div>
+  <div class="cas-title">Qualifier une activité en BIC ou BNC — Enjeux pratiques</div>
+  <div class="cas-tag">IR · Catégories de revenus</div>
+</div>
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p>Pour chacune des activités suivantes exercées en nom propre (EI), qualifiez la catégorie de revenus (BIC ou BNC) et expliquez les conséquences :</p>
+  <ul style="margin-top:6px">
+    <li><strong>(1)</strong> Un développeur informatique freelance qui vend ses logiciels et applications à des clients</li>
+    <li><strong>(2)</strong> Un avocat exerçant à titre libéral</li>
+    <li><strong>(3)</strong> Un graphiste qui crée des visuels sur commande (activité créative)</li>
+    <li><strong>(4)</strong> Un propriétaire qui loue ses appartements <strong>meublés</strong> (LMNP)</li>
+    <li><strong>(5)</strong> Un consultant en management qui facture des missions de conseil</li>
+  </ul>
+</div>
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type</div>
+
+  <div class="schema">
+    <div class="schema-title">Critère de distinction BIC / BNC</div>
+    <div class="versus">
+      <div class="vs-left">
+        <div class="vs-label">BIC — Bénéfices Industriels et Commerciaux</div>
+        Commerçants, artisans, industriels, loueurs en meublé.<br>
+        Activités de <strong>nature commerciale</strong> par leur objet ou par détermination de la loi.<br>
+        Comptabilité d'engagement (créances/dettes).
+      </div>
+      <div class="vs-mid">VS</div>
+      <div class="vs-right">
+        <div class="vs-label">BNC — Bénéfices Non Commerciaux</div>
+        Professions libérales, auteurs, consultants intellectuels.<br>
+        Activités <strong>non commerciales</strong> : travail intellectuel prépondérant, pas de vente de marchandise.<br>
+        Comptabilité de trésorerie (encaissements/décaissements).
+      </div>
+    </div>
+  </div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Réponse type</div>
+    <table>
+      <tr><th>#</th><th>Activité</th><th>Catégorie</th><th>Justification et conséquences</th></tr>
+      <tr>
+        <td>(1)</td><td>Développeur vendant des logiciels</td>
+        <td><span class="pill pill-b">BIC</span></td>
+        <td>La vente de logiciels constitue une activité commerciale (vente de bien incorporel à caractère commercial). Abattement micro-BIC : 50%. Comptabilité d'engagement.</td>
+      </tr>
+      <tr>
+        <td>(2)</td><td>Avocat libéral</td>
+        <td><span class="pill pill-y">BNC</span></td>
+        <td>Les professions libérales réglementées (avocat, médecin, notaire…) sont des BNC par principe. Abattement micro-BNC : 34%. Comptabilité de trésorerie. Cotise à la CIPAV ou SSI selon la profession.</td>
+      </tr>
+      <tr>
+        <td>(3)</td><td>Graphiste créateur</td>
+        <td><span class="pill pill-y">BNC</span></td>
+        <td>Activité artistique créative = BNC (auteurs et artistes). Le travail intellectuel est prépondérant. Il perçoit des "droits d'auteur" ou honoraires. Abattement micro-BNC 34%. Attention : si le graphiste fait également de la vente de produits finis, il peut y avoir une activité mixte.</td>
+      </tr>
+      <tr>
+        <td>(4)</td><td>Location d'appartements meublés (LMNP)</td>
+        <td><span class="pill pill-b">BIC</span></td>
+        <td>La location meublée est un BIC par <em>détermination de la loi</em>, même si ce n'est pas une activité commerciale au sens classique. Micro-BIC : abattement 50% (ou 71% si tourisme classé). Régime réel possible avec amortissement du bien → très avantageux fiscalement.</td>
+      </tr>
+      <tr>
+        <td>(5)</td><td>Consultant en management</td>
+        <td><span class="pill pill-y">BNC</span></td>
+        <td>Le conseil intellectuel (management, stratégie, organisation) est un BNC. Le consultant vend son expertise, pas une marchandise. Abattement micro-BNC 34% ou déclaration contrôlée (charges réelles).</td>
+      </tr>
+    </table>
+    <div class="conclusion" style="margin-top:8px">
+      <div class="conclusion-title">🎯 Pourquoi la qualification BIC/BNC est importante ?</div>
+      <p>Elle détermine : (1) L'abattement forfaitaire applicable (71% / 50% BIC vs 34% BNC). (2) Les seuils micro différents. (3) Le mode de comptabilité (engagement vs trésorerie). (4) La caisse de retraite sociale (SSI vs CIPAV pour certains BNC). (5) La possibilité d'amortir des biens (LMNP en BIC réel = très avantageux).</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- CAS M — SARL de famille -->
+<!-- ===================================================== -->
+<div class="cas-header">
+  <div class="cas-num">CAS M</div>
+  <div class="cas-title">SARL de famille — Pourquoi opter pour l'IR de manière illimitée ?</div>
+  <div class="cas-tag">Structure · IR · Immobilier</div>
+</div>
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p>M. et Mme Garnier, leurs deux enfants majeurs, souhaitent créer une société pour gérer un patrimoine immobilier locatif (locations nues). Ils envisagent une <strong>SARL de famille</strong> pour bénéficier de l'IR de façon illimitée. Leur conseiller leur dit qu'ils peuvent aussi passer par une SCI à l'IR.</p>
+  <p style="margin-top:6px"><strong>Questions :</strong> (1) Qu'est-ce qu'une SARL de famille et quand peut-elle opter pour l'IR ? (2) En quoi est-elle différente d'une SCI à l'IR ? (3) Dans ce contexte immobilier, laquelle recommandez-vous ?</p>
+</div>
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type</div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Réponse type</div>
+
+    <p><strong>Question 1 — La SARL de famille :</strong></p>
+    <p>Une <span class="t">SARL de famille</span> est une SARL dont tous les associés appartiennent au même groupe familial : époux/partenaires, parents en ligne directe (parents, enfants, grands-parents), et frères et sœurs. Elle peut opter pour le régime fiscal des sociétés de personnes (IR) de manière <strong>illimitée</strong> dans le temps (alors que l'option IR pour une SARL classique est limitée à 5 ans).</p>
+
+    <p style="margin-top:8px"><strong>Question 2 — SARL de famille vs SCI à l'IR :</strong></p>
+    <table>
+      <tr><th>Critère</th><th>SARL de famille (IR)</th><th>SCI à l'IR</th></tr>
+      <tr><td>Activité possible</td><td>Commerciale, artisanale, libérale, immobilière</td><td>Gestion immobilière principalement (activité civile)</td></tr>
+      <tr><td>Location meublée</td><td class="td-win">Possible (BIC)</td><td class="td-lose">Non (une SCI qui fait du meublé bascule à l'IS)</td></tr>
+      <tr><td>Régime fiscal revenus</td><td>BIC (si activité commerciale/immobilière meublée)</td><td>Revenus fonciers (location nue) ou BIC (meublé → IS automatique)</td></tr>
+      <tr><td>Déficit imputable sur revenu global</td><td class="td-win">Oui (BIC pro)</td><td class="td-win">Oui (10 700 €/an sur RF)</td></tr>
+      <tr><td>Durée de l'option IR</td><td class="td-win">Illimitée</td><td>Par nature (pas d'option à exercer, l'IR est le régime de base)</td></tr>
+      <tr><td>Responsabilité des associés</td><td class="td-win">Limitée aux apports</td><td class="td-lose">Indéfinie (responsabilité sur patrimoine personnel)</td></tr>
+    </table>
+
+    <p style="margin-top:8px"><strong>Question 3 — Recommandation pour le patrimoine immobilier des Garnier :</strong></p>
+    <p>Pour de la <em>location nue</em> (revenus fonciers), la <strong>SCI à l'IR</strong> est la structure classique et la plus adaptée : simplicité de gestion, régime RF direct, abattements pour durée de détention sur les PV à la cession.</p>
+    <p>La SARL de famille est plus pertinente si les Garnier envisagent de <em>louer en meublé</em> (BIC), car la SCI basculera automatiquement à l'IS en cas de location meublée. La SARL de famille (BIC) conserve l'IR dans ce cas.</p>
+
+    <div class="conclusion" style="margin-top:8px">
+      <div class="conclusion-title">🎯 Conclusion</div>
+      <p>Pour des <strong>locations nues</strong> → SCI à l'IR (plus simple, responsabilité limitée à discuter, régime RF). Pour des <strong>locations meublées avec volonté de rester à l'IR</strong> → SARL de famille (BIC, option IR illimitée, responsabilité limitée aux apports). L'avantage majeur de la SARL de famille : <strong>responsabilité limitée aux apports</strong> (comme une SARL classique), contrairement à la SCI où les associés répondent indéfiniment des dettes sociales.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- CAS N — Livraison à soi-même (LASM) -->
+<!-- ===================================================== -->
+<div class="cas-header">
+  <div class="cas-num">CAS N</div>
+  <div class="cas-title">Livraison à soi-même (LASM) — Pourquoi taxer ce que l'on se fabrique soi-même ?</div>
+  <div class="cas-tag">TVA · Mécanisme</div>
+</div>
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p>La société <strong>BTP Construction</strong> construit des logements. Elle décide d'utiliser l'un des appartements qu'elle construit comme <strong>bureau pour ses propres salariés</strong> (usage interne, non taxable). Elle a déduit la TVA sur tous les matériaux et sous-traitants utilisés pour cet appartement (TVA déduite = 15 000 €).</p>
+  <p style="margin-top:6px"><strong>Question :</strong> Qu'est-ce qu'une livraison à soi-même ? Pourquoi BTP Construction doit-elle soumettre cet appartement à la TVA ? Quel est le mécanisme ?</p>
+</div>
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type</div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Réponse type</div>
+    <p>Une <span class="t">livraison à soi-même (LASM)</span> est une opération par laquelle une entreprise assujettie se "livre" à elle-même un bien qu'elle a produit ou construit, pour l'utiliser dans le cadre d'une activité qui ne lui permettrait pas de déduire la TVA.</p>
+
+    <p style="margin-top:6px"><strong>Pourquoi ce mécanisme existe-t-il ?</strong></p>
+    <p>La LASM vise à neutraliser un avantage fiscal injustifié. Sans LASM, BTP Construction aurait pu :</p>
+    <ul>
+      <li>Déduire la TVA sur ses matériaux (15 000 €) → avantage</li>
+      <li>Utiliser l'appartement pour un usage non taxable (bureaux = hors champ) → sans jamais reverser de TVA</li>
+    </ul>
+    <p>La LASM "simule" une vente à elle-même : BTP Construction doit collecter de la TVA sur la valeur du bien (comme si elle se le vendait), puis la déduire simultanément. Le résultat net est que la TVA précédemment déduite sur les matériaux est neutralisée → équité fiscale.</p>
+
+    <div class="schema" style="margin-top:8px">
+      <div class="schema-title">Mécanisme de la LASM</div>
+      <p>Valeur de l'appartement (coût de revient) = disons 100 000 € HT</p>
+      <p>TVA collectée sur LASM : 100 000 × 20% = 20 000 € → à reverser</p>
+      <p>TVA déductible sur la LASM (si usage mixte) : 20 000 × coeff. de déduction</p>
+      <p><strong>→ Si usage 100% non taxable : 0 € déductible → net = 20 000 € à reverser</strong></p>
+      <p>Cela revient à rembourser la TVA déduite sur les matériaux (15 000 € dans notre cas).</p>
+    </div>
+
+    <div class="conclusion" style="margin-top:8px">
+      <div class="conclusion-title">🎯 À retenir sur les LASM</div>
+      <p>La LASM s'applique quand une entreprise <strong>assujettie utilise pour ses besoins propres non taxables</strong> un bien qu'elle a produit (construction immobilière, bien fabriqué). Elle existe aussi pour les "prélèvements privés" (dirigeant qui prend un bien de la société à titre personnel). Fait générateur et exigibilité = première utilisation du bien.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- SYNTHESE FINALE -->
+<div class="cas-header" style="margin-top:24px;background:#374151">
+  <div class="cas-num" style="background:#10b981">SYNTHÈSE</div>
+  <div class="cas-title">Les questions "pièges" et les confusions à éviter absolument</div>
+</div>
+<div style="background:white;border:1px solid #e2e8f0;border-top:none;border-radius:0 0 8px 8px;padding:14px">
+
+  <table>
+    <tr><th>Confusion fréquente</th><th>Réalité à connaître</th></tr>
+    <tr>
+      <td>"Hors champ et exonérée, c'est pareil"</td>
+      <td><strong>FAUX.</strong> Hors champ = pas d'activité éco. Exonérée = dans le champ, mais loi dispense. Les exports sont exonérés AVEC droit à déduction — les opérations hors champ jamais.</td>
+    </tr>
+    <tr>
+      <td>"Le fait générateur = l'exigibilité pour les prestations"</td>
+      <td><strong>FAUX.</strong> Pour les prestations : FG = achèvement, exigibilité = encaissement (sauf option débits). Pour les livraisons de biens : les deux coïncident.</td>
+    </tr>
+    <tr>
+      <td>"Toute charge comptabilisée est déductible à l'IS"</td>
+      <td><strong>FAUX.</strong> IS, amendes, dépenses somptuaires, provisions pour pertes, provisions titres de participation → jamais déductibles même si comptabilisées.</td>
+    </tr>
+    <tr>
+      <td>"La PV sur titres de participation à l'IS est toujours taxée à 25%"</td>
+      <td><strong>FAUX.</strong> Si détenus &gt; 2 ans → exonération presque totale (seulement QPFC 12% au taux normal). C'est pourquoi il faut attendre 2 ans avant de céder.</td>
+    </tr>
+    <tr>
+      <td>"En SARL, les dividendes sont soumis au PFU 30% comme en SASU"</td>
+      <td><strong>FAUX pour le gérant majoritaire (TNS).</strong> Dividendes &gt; 10% du capital → cotisations TNS ≈40%. Seulement en dessous du seuil → PFU.</td>
+    </tr>
+    <tr>
+      <td>"Le carry back peut s'imputer sur 3 ans"</td>
+      <td><strong>FAUX.</strong> Carry back = 1 seul exercice précédent, plafonné à 1 M€. Carry forward = illimité dans le temps, mais plafond par exercice (1M€ + 50%).</td>
+    </tr>
+    <tr>
+      <td>"La rémunération du dirigeant à l'IS est toujours déductible"</td>
+      <td><strong>FAUX.</strong> Déductible seulement si travail effectif ET non excessive. La partie jugée excessive est réintégrée → IS supplémentaire.</td>
+    </tr>
+    <tr>
+      <td>"La location meublée en SCI reste à l'IR"</td>
+      <td><strong>FAUX.</strong> Une SCI qui fait de la location meublée bascule automatiquement à l'IS (activité commerciale incompatible avec le régime IR de la SCI).</td>
+    </tr>
+    <tr>
+      <td>"B2B international → toujours TVA française"</td>
+      <td><strong>FAUX.</strong> B2B internationale : lieu = pays du PRENEUR → autoliquidation chez lui, prestataire facture HT. Exceptions : immobilier, transport passagers, activités culturelles (lieu d'exécution).</td>
+    </tr>
+    <tr>
+      <td>"La TVA sur voiture de société est toujours déductible"</td>
+      <td><strong>FAUX.</strong> Véhicule de tourisme : 0% de TVA déductible (coefficient admission = 0), quel que soit l'usage professionnel. Seuls les utilitaires donnent droit à déduction.</td>
+    </tr>
+  </table>
+
+</div>
+
+<div style="text-align:center;padding:16px;color:#64748b;font-size:11px;margin-top:16px">
+  14 cas de réflexion avancée · Sans calcul ou quasi · Fiscalité Master — Bonne chance demain ! 🎯
+</div>
+
+</div>
+</body>
+</html>
