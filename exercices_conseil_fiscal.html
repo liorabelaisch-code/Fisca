@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercices Conseil Fiscal — Corrigés Types</title>
+<style>
+  :root {
+    --term: #6c2eb9;
+    --navy: #1e3a5f;
+    --amber: #92400e;
+    --green: #14532d;
+    --red: #991b1b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 12.5px;
+    color: #1f2937;
+    background: #f8fafc;
+    line-height: 1.6;
+  }
+  .page { max-width: 960px; margin: 0 auto; padding: 16px; }
+
+  .cover {
+    background: linear-gradient(135deg, #7c3aed 0%, #1e3a5f 100%);
+    color: white;
+    padding: 28px 32px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
+  .cover h1 { font-size: 24px; margin-bottom: 6px; }
+  .cover p { opacity: 0.85; font-size: 12px; margin-top: 4px; }
+
+  /* CAS NUMBER */
+  .cas-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--navy);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px 8px 0 0;
+    margin-top: 22px;
+  }
+  .cas-num {
+    background: #f59e0b;
+    color: #1f2937;
+    font-weight: 900;
+    font-size: 13px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .cas-title { font-size: 14px; font-weight: 700; }
+  .cas-tag {
+    background: rgba(255,255,255,0.15);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    margin-left: auto;
+  }
+
+  /* ENONCE */
+  .enonce {
+    background: #fefce8;
+    border: 1px solid #fde68a;
+    border-top: none;
+    padding: 14px;
+  }
+  .enonce-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #92400e;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .enonce p { margin: 3px 0; }
+  .enonce strong { color: #92400e; }
+
+  /* CORRIGE */
+  .corrige {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    padding: 14px;
+  }
+  .corrige-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #15803d;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  /* ANALYSE */
+  .analyse {
+    background: #eff6ff;
+    border-left: 3px solid #3b82f6;
+    padding: 8px 12px;
+    margin: 8px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .analyse-title { font-weight: 700; color: #1e40af; font-size: 11px; margin-bottom: 4px; }
+
+  /* CONCLUSION */
+  .conclusion {
+    background: #f0fdf4;
+    border: 2px solid #22c55e;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-top: 10px;
+  }
+  .conclusion-title { font-weight: 700; color: #15803d; margin-bottom: 6px; }
+
+  /* REDACTION TYPE */
+  .redac {
+    background: #faf5ff;
+    border-left: 4px solid #7c3aed;
+    padding: 10px 14px;
+    margin: 10px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .redac-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #6c2eb9;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  /* WARN */
+  .warn {
+    background: #fef2f2;
+    border-left: 3px solid #ef4444;
+    padding: 6px 12px;
+    margin: 6px 0;
+    border-radius: 0 4px 4px 0;
+  }
+
+  /* CALC */
+  .calc-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-family: 'Courier New', monospace;
+    font-size: 11.5px;
+    margin: 8px 0;
+  }
+  .calc-line { padding: 2px 0; display: flex; justify-content: space-between; border-bottom: 1px solid #f1f5f9; }
+  .calc-line:last-child { border-bottom: 2px solid #1e3a5f; font-weight: 700; }
+  .calc-line.plus span:first-child::before { content: "+ "; color: #15803d; }
+  .calc-line.minus span:first-child::before { content: "– "; color: #dc2626; }
+  .calc-line.eq span:first-child::before { content: "= "; color: #1e3a5f; font-weight: 700; }
+
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin: 8px 0; }
+  th { background: var(--navy); color: white; padding: 6px 8px; text-align: left; }
+  td { padding: 5px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .td-win { color: #15803d; font-weight: 700; }
+  .td-lose { color: #dc2626; }
+
+  /* STEPS */
+  .step-list { list-style: none; padding: 0; }
+  .step-list li {
+    display: flex;
+    gap: 10px;
+    margin: 6px 0;
+    align-items: flex-start;
+  }
+  .step-num {
+    background: #7c3aed;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  .t { color: var(--term); font-weight: 700; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0; }
+  ul { padding-left: 18px; }
+  li { margin: 2px 0; }
+  p { margin: 4px 0; }
+  hr { border: none; border-top: 1px solid #e2e8f0; margin: 10px 0; }
+
+  /* INDEX */
+  .index {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 16px;
+  }
+  .index-item { font-size: 11.5px; padding: 3px 0; border-bottom: 1px dashed #e2e8f0; }
+  .index-item span { color: #7c3aed; font-weight: 700; }
+
+  @media print {
+    body { background: white; }
+    .page { padding: 6px; max-width: 100%; }
+    .cas-header { page-break-before: auto; }
+    .corrige { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="cover">
+  <h1>🎯 EXERCICES — CONSEIL FISCAL</h1>
+  <p>13 cas pratiques avec corrigés types rédigés comme un conseiller fiscal</p>
+  <p>Objectif : pouvoir reproduire la logique de raisonnement à l'examen · Termes clés en <span style="color:#c4b5fd">violet</span></p>
+</div>
+
+<!-- INDEX -->
+<div style="font-weight:700;color:#1e3a5f;margin-bottom:6px">Sommaire des cas</div>
+<div class="index">
+  <div class="index-item"><span>CAS 1</span> — Choix SASU vs SARL</div>
+  <div class="index-item"><span>CAS 2</span> — Choix EI micro vs EURL IS</div>
+  <div class="index-item"><span>CAS 3</span> — Option IR vs IS pour SARL existante</div>
+  <div class="index-item"><span>CAS 4</span> — Versement libératoire ou barème progressif</div>
+  <div class="index-item"><span>CAS 5</span> — TNS vs Assimilé salarié</div>
+  <div class="index-item"><span>CAS 6</span> — Rémunération vs Dividendes (arbitrage)</div>
+  <div class="index-item"><span>CAS 7</span> — Régime micro vs réel (BNC)</div>
+  <div class="index-item"><span>CAS 8</span> — Immobilier : IR (foncier) vs IS (SCI)</div>
+  <div class="index-item"><span>CAS 9</span> — PFU vs barème progressif sur dividendes</div>
+  <div class="index-item"><span>CAS 10</span> — Passage résultat comptable → fiscal IS</div>
+  <div class="index-item"><span>CAS 11</span> — Piège des 10% dividendes TNS (SARL)</div>
+  <div class="index-item"><span>CAS 12</span> — Quel régime TVA choisir ?</div>
+  <div class="index-item"><span>CAS 13</span> — Choix entre EI et SARL (profession libérale)</div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- CAS 1 — SASU vs SARL -->
+<!-- ============================================================ -->
+<div class="cas-header">
+  <div class="cas-num">CAS 1</div>
+  <div class="cas-title">Choix entre SASU et SARL</div>
+  <div class="cas-tag">Structure juridique</div>
+</div>
+
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p><strong>M. Dupont</strong>, 32 ans, veut créer une application mobile (activité de service). Il sera seul fondateur. Il prévoit un <strong>CA de 120 000 €</strong> la première année, en croissance. Il souhaite se verser <strong>une rémunération mensuelle</strong> et envisage une <strong>levée de fonds dans 18 mois</strong>. Il hésite entre SASU et SARL.</p>
+  <p style="margin-top:6px"><strong>Question :</strong> En tant que conseiller fiscal, quelle structure recommandez-vous et pourquoi ?</p>
+</div>
+
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type — Conseil fiscal</div>
+
+  <div class="analyse">
+    <div class="analyse-title">Analyse des critères</div>
+    <table>
+      <tr><th>Critère</th><th>SASU</th><th>SARL</th></tr>
+      <tr><td>Nombre d'associés</td><td class="td-win">1 associé ✓</td><td class="td-win">1 associé possible (SARL unipersonnelle = EURL) ✓</td></tr>
+      <tr><td>Levée de fonds / investisseurs</td><td class="td-win">✅ BSPCE, BSA, liberté statutaire</td><td class="td-lose">❌ Peu adaptée aux investisseurs</td></tr>
+      <tr><td>Régime social du dirigeant</td><td class="td-win">Assimilé salarié → régime général SS</td><td class="td-lose">Gérant majoritaire → TNS, cotisations ≈40% mais couverture moindre</td></tr>
+      <tr><td>Dividendes</td><td class="td-win">PFU 30% sans plafond</td><td class="td-lose">Piège 10% : dividendes > 10% capital → cotisations TNS ≈40%</td></tr>
+      <tr><td>Charges sociales sur rémunération</td><td class="td-lose">≈75-85% (coût élevé)</td><td class="td-win">≈40-45% (cotisations TNS moins lourdes)</td></tr>
+      <tr><td>Régime fiscal</td><td colspan="2">IS par défaut dans les deux cas</td></tr>
+    </table>
+  </div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Réponse type à recopier / adapter</div>
+    <p>Au vu des éléments du dossier, <strong>je recommande la SASU à l'IS</strong>, pour trois raisons déterminantes :</p>
+    <p style="margin-top:6px"><strong>1. La levée de fonds est décisive.</strong> M. Dupont envisage de lever des fonds dans 18 mois. La SASU (et plus largement la SAS) est la forme juridique de référence pour accueillir des investisseurs : liberté statutaire, possibilité d'émettre des <span class="t">BSPCE</span> (Bons de Souscription de Parts de Créateur d'Entreprise) pour fidéliser les salariés, et <span class="t">BSA</span> pour les investisseurs. La SARL est inadaptée à cet objectif.</p>
+    <p style="margin-top:6px"><strong>2. Le régime social est plus protecteur.</strong> En tant que président de SASU, M. Dupont sera <span class="t">assimilé salarié</span>, rattaché au régime général de la Sécurité Sociale. Sa protection sociale (santé, retraite, prévoyance) est ainsi similaire à celle d'un cadre. En SARL, le gérant majoritaire est <span class="t">TNS</span> (Travailleur Non Salarié), avec des cotisations certes moins élevées mais une couverture moindre (pas de chômage, retraite moins favorable).</p>
+    <p style="margin-top:6px"><strong>3. L'optimisation des dividendes.</strong> Si M. Dupont souhaite distribuer des dividendes, la SASU lui permet de les percevoir soumis uniquement au <span class="t">PFU</span> (Prélèvement Forfaitaire Unique) de 30%, sans cotisations sociales supplémentaires. En SARL, la fraction des dividendes excédant 10% du capital social serait soumise aux cotisations <span class="t">TNS</span> (≈40%), ce qui alourdit considérablement la charge.</p>
+    <div class="conclusion" style="margin-top:8px">
+      <div class="conclusion-title">🎯 Conclusion — Recommandation</div>
+      <p><strong>SASU à l'IS.</strong> Bien que les charges sociales sur sa rémunération soient plus élevées (≈75-85% du salaire net contre 40-45% en SARL), les avantages liés à la levée de fonds, à la protection sociale et à la liberté sur les dividendes priment dans la situation de M. Dupont. Cette structure correspond au profil type d'un entrepreneur tech en phase de croissance.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- CAS 2 — EI micro vs EURL IS -->
+<!-- ============================================================ -->
+<div class="cas-header">
+  <div class="cas-num">CAS 2</div>
+  <div class="cas-title">Choix entre EI micro-entrepreneur et EURL à l'IS</div>
+  <div class="cas-tag">Structure juridique</div>
+</div>
+
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p><strong>Mme Martin</strong>, graphiste freelance, vient de quitter son emploi salarié. Elle prévoit un <strong>CA de 40 000 € la première année</strong>, stable ensuite. Ses charges professionnelles réelles sont estimées à <strong>8 000 €/an</strong> (logiciel, matériel, abonnements). Elle est <strong>célibataire, sans enfant</strong>. <strong>TMI estimé : 30 %</strong>. Elle hésite entre l'auto-entreprise et la création d'une EURL à l'IS.</p>
+  <p style="margin-top:6px"><strong>Question :</strong> Quel statut lui conseillez-vous pour optimiser sa situation ?</p>
+</div>
+
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type — Conseil fiscal</div>
+
+  <div class="analyse">
+    <div class="analyse-title">Comparaison chiffrée</div>
+    <div class="grid2">
+      <div class="calc-box">
+        <strong style="color:#92400e">EI Micro-BNC</strong>
+        <div class="calc-line"><span>CA brut</span><span>40 000 €</span></div>
+        <div class="calc-line minus"><span>Abattement 34%</span><span>– 13 600 €</span></div>
+        <div class="calc-line eq"><span>Base IR</span><span>26 400 €</span></div>
+        <div class="calc-line"><span>Charges réelles non déductibles</span><span>→ perdues</span></div>
+        <div class="calc-line"><span>Cotisations micro-social BNC (≈24,6%)</span><span>≈ 9 840 €</span></div>
+        <div class="calc-line eq"><span><strong>Revenu disponible estimé</strong></span><span><strong>≈ 23 000 €</strong></span></div>
+      </div>
+      <div class="calc-box">
+        <strong style="color:#15803d">EURL à l'IS</strong>
+        <div class="calc-line"><span>CA</span><span>40 000 €</span></div>
+        <div class="calc-line minus"><span>Charges réelles</span><span>– 8 000 €</span></div>
+        <div class="calc-line minus"><span>Rémunération dirigeante</span><span>– 24 000 €</span></div>
+        <div class="calc-line eq"><span>Résultat fiscal IS</span><span>8 000 €</span></div>
+        <div class="calc-line"><span>IS (15%)</span><span>1 200 €</span></div>
+        <div class="calc-line"><span>Cotisations TNS (≈45% sur rém.)</span><span>≈ 10 800 €</span></div>
+        <div class="calc-line eq"><span><strong>Revenu disponible estimé</strong></span><span><strong>≈ 26 000 €</strong></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Réponse type à recopier / adapter</div>
+    <p>La situation de Mme Martin nécessite de comparer deux paramètres clés : le <strong>niveau réel des charges</strong> et la <strong>tranche marginale d'imposition</strong>.</p>
+    <p style="margin-top:6px"><strong>Argument contre le micro-BNC :</strong> L'abattement forfaitaire du régime micro est de <span class="t">34%</span>, ce qui correspond à des charges forfaitaires de 13 600 €. Or, les charges réelles de Mme Martin ne sont que de 8 000 €. En régime micro, les charges réelles ne sont pas déductibles — elle bénéficierait donc d'un abattement supérieur à ses charges réelles. C'est ici un avantage apparemment favorable.</p>
+    <p style="margin-top:6px">Cependant, avec un <span class="t">TMI</span> de 30%, le micro-BNC reste lourd fiscalement sur un CA de 40 000 €.</p>
+    <p style="margin-top:6px"><strong>Argument pour l'EURL à l'IS :</strong> En EURL à l'IS, Mme Martin peut :</p>
+    <ul>
+      <li>Déduire ses charges réelles (8 000 €)</li>
+      <li>Se verser une rémunération déductible du résultat IS</li>
+      <li>Ne payer l'IS (15% taux PME) que sur le bénéfice résiduel</li>
+      <li>Constituer des réserves sans imposition immédiate (si elle ne distribue pas tout)</li>
+    </ul>
+    <div class="conclusion" style="margin-top:8px">
+      <div class="conclusion-title">🎯 Conclusion</div>
+      <p>À ce niveau de CA (40 000 €) avec des charges réelles significatives (8 000 €) et un TMI de 30%, <strong>l'EURL à l'IS est légèrement plus avantageuse</strong>. Elle permet surtout une optimisation à long terme via les réserves. Toutefois, si le CA était inférieur ou les charges inférieures à 34% du CA, le micro-BNC pourrait être préférable par sa simplicité.</p>
+      <p style="margin-top:4px"><strong>Règle générale :</strong> Si les charges réelles &gt; abattement forfaitaire → régime réel. Si charges réelles &lt; abattement → micro potentiellement avantageux.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- CAS 3 — Option IR vs IS pour SARL existante -->
+<!-- ============================================================ -->
+<div class="cas-header">
+  <div class="cas-num">CAS 3</div>
+  <div class="cas-title">Option IR vs IS pour une société (SARL existante)</div>
+  <div class="cas-tag">Régime fiscal</div>
+</div>
+
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p>La <strong>SARL Leblanc</strong>, créée il y a 2 ans, réalise un <strong>bénéfice de 60 000 €</strong>. Les deux associés (un couple marié, 2 enfants) se versent déjà une rémunération. La SARL est soumise à l'IS par défaut. Leur expert-comptable leur propose d'opter pour l'<strong>IR pendant 5 ans</strong> afin de déduire les pertes éventuelles sur leurs revenus personnels.</p>
+  <p><strong>L'un des associés a par ailleurs un déficit foncier de 15 000 €</strong> sur un immeuble locatif.</p>
+  <p style="margin-top:6px"><strong>Question :</strong> L'option pour l'IR est-elle pertinente dans ce cas ? Quels sont les enjeux ?</p>
+</div>
+
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type — Conseil fiscal</div>
+
+  <div class="analyse">
+    <div class="analyse-title">Analyse comparative IR vs IS</div>
+    <table>
+      <tr><th>Critère</th><th>SARL à l'IS (défaut)</th><th>SARL option IR</th></tr>
+      <tr><td>Bénéfice de 60 000 €</td><td>IS : 42 500×15% + 17 500×25% = 10 750 €</td><td>60 000 € s'ajoutent aux revenus du foyer → barème IR (potentiellement 30% sur la tranche haute)</td></tr>
+      <tr><td>Déficit foncier 15 000 €</td><td>Reste dans la sphère privée des associés (sphère IS ≠ IR)</td><td class="td-win">Imputable sur le revenu global du foyer (10 700 € max/an)</td></tr>
+      <tr><td>Rémunération dirigeant</td><td class="td-win">Déductible du résultat IS</td><td class="td-lose">Non déductible (c'est le bénéfice lui-même)</td></tr>
+      <tr><td>Flexibilité future</td><td class="td-win">Peut opter pour IR 5 ans</td><td class="td-lose">Option irrévocable sauf retour passé 5 ans (ou sortie automatique)</td></tr>
+    </table>
+  </div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Réponse type à recopier / adapter</div>
+    <p>L'option pour l'IR présente des avantages réels mais comporte aussi des risques importants dans ce dossier.</p>
+    <p style="margin-top:6px"><strong>Avantage principal :</strong> Si la SARL génère des pertes dans les prochaines années (phase de croissance), l'option IR permettrait de les imputer directement sur les revenus personnels du couple, réduisant leur imposition globale. C'est l'argument principal de l'expert-comptable.</p>
+    <p style="margin-top:6px"><strong>Limite dans ce cas :</strong> La SARL est <em>actuellement bénéficiaire</em> (60 000 €). Avec l'option IR, ces 60 000 € s'ajouteraient aux revenus du foyer et seraient imposés au barème progressif. Or, le couple a déjà des revenus — la fraction pourrait atteindre la tranche à 30%, voire 41%. À l'IS, le taux effectif est de 15% (taux PME), bien inférieur.</p>
+    <p style="margin-top:6px"><strong>Sur le déficit foncier :</strong> Ce déficit est un argument <em>fiscal personnel</em> et reste imputable sur le revenu global qu'il y ait ou non l'option IR pour la SARL. L'option IR ne modifie pas le traitement du déficit foncier — les deux sphères sont distinctes. L'argument n'est donc pas pertinent ici.</p>
+    <div class="conclusion" style="margin-top:8px">
+      <div class="conclusion-title">🎯 Conclusion</div>
+      <p><strong>L'option IR n'est PAS recommandée dans l'immédiat</strong>, car la société est bénéficiaire et le taux IS PME (15%) est favorable. L'option serait pertinente uniquement si des pertes importantes étaient prévues et que le foyer avait des revenus imposables à des tranches élevées à compenser. Par ailleurs, le déficit foncier n'est pas un argument valable pour cette décision.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- CAS 4 — Versement libératoire -->
+<!-- ============================================================ -->
+<div class="cas-header">
+  <div class="cas-num">CAS 4</div>
+  <div class="cas-title">Versement libératoire de l'IR ou barème progressif</div>
+  <div class="cas-tag">Micro-entrepreneur · IR</div>
+</div>
+
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p><strong>M. Rousseau</strong>, micro-entrepreneur (prestation de services BIC), réalise un <strong>CA de 30 000 €</strong>. Il est <strong>marié, 1 enfant</strong>. Son revenu fiscal de référence N-2 du foyer est de <strong>48 000 €</strong> (2 parts et demie). Il vous demande s'il doit opter pour le <strong>versement libératoire de l'IR</strong> ou rester au barème progressif de droit commun.</p>
+  <p style="margin-top:6px"><strong>Question :</strong> Analysez et conseillez M. Rousseau.</p>
+</div>
+
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type — Conseil fiscal</div>
+
+  <div class="analyse">
+    <div class="analyse-title">Vérification des conditions d'accès</div>
+    <p>Conditions du versement libératoire :</p>
+    <ul>
+      <li>Être micro-entrepreneur (régime micro social + fiscal) ✅</li>
+      <li><span class="t">RFR</span> N-2 ≤ 28 797 € <strong>par part</strong> du foyer</li>
+    </ul>
+    <p style="margin-top:6px">RFR N-2 de M. Rousseau = 48 000 € / 2,5 parts = <strong>19 200 € par part</strong></p>
+    <p>19 200 € &lt; 28 797 € → <span style="color:#15803d;font-weight:700">Condition remplie ✅</span> — L'option est accessible.</p>
+  </div>
+
+  <div class="analyse" style="margin-top:8px">
+    <div class="analyse-title">Comparaison des deux options</div>
+    <div class="grid2">
+      <div class="calc-box">
+        <strong>Option A — Versement libératoire</strong>
+        <div class="calc-line"><span>CA prestation BIC</span><span>30 000 €</span></div>
+        <div class="calc-line"><span>Taux VL (services BIC)</span><span>1,7%</span></div>
+        <div class="calc-line eq"><span>IR payé</span><span>510 €</span></div>
+        <div class="calc-line"><span>CA ne rentre PAS dans base IR foyer</span><span>—</span></div>
+      </div>
+      <div class="calc-box">
+        <strong>Option B — Barème progressif</strong>
+        <div class="calc-line"><span>CA</span><span>30 000 €</span></div>
+        <div class="calc-line minus"><span>Abattement 50%</span><span>– 15 000 €</span></div>
+        <div class="calc-line eq"><span>Base BIC ajoutée au foyer</span><span>15 000 €</span></div>
+        <div class="calc-line"><span>Autres revenus foyer ≈ 38 000 €</span><span>—</span></div>
+        <div class="calc-line"><span>TMI foyer estimé (tranche 30%)</span><span>30%</span></div>
+        <div class="calc-line eq"><span>IR sur les 15 000 €</span><span>≈ 4 500 €</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Réponse type à recopier / adapter</div>
+    <p>L'option pour le <span class="t">versement libératoire</span> est <strong>très fortement recommandée</strong> dans la situation de M. Rousseau.</p>
+    <p style="margin-top:6px"><strong>Conditions remplies :</strong> Son <span class="t">RFR</span> (Revenu Fiscal de Référence) N-2 est de 19 200 € par part, inférieur au seuil de 28 797 € — l'option est donc ouverte.</p>
+    <p style="margin-top:6px"><strong>Comparaison :</strong> Avec le versement libératoire, M. Rousseau paiera 1,7% de son CA, soit seulement <strong>510 €</strong> d'IR, payés mensuellement avec ses cotisations sociales. Avec le barème progressif, son revenu BIC net (15 000 € après abattement 50%) s'ajouterait aux revenus du foyer, qui seraient alors taxés à la tranche 30%, soit environ <strong>4 500 €</strong>.</p>
+    <p style="margin-top:6px"><strong>Gain :</strong> L'économie est d'environ 3 990 € par an. Le versement libératoire est d'autant plus avantageux que le <span class="t">TMI</span> est élevé.</p>
+    <div class="conclusion" style="margin-top:8px">
+      <div class="conclusion-title">🎯 Conclusion</div>
+      <p><strong>Option versement libératoire à retenir.</strong> Règle à retenir : le versement libératoire est intéressant dès lors que le TMI du foyer est ≥ 11 % (encore plus à 30% ou 41%). À l'inverse, si le foyer n'est pas imposable (tranche 0%), le versement libératoire serait une surcharge inutile.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- CAS 5 — TNS vs Assimilé salarié -->
+<!-- ============================================================ -->
+<div class="cas-header">
+  <div class="cas-num">CAS 5</div>
+  <div class="cas-title">TNS ou Assimilé salarié — quel statut social pour le dirigeant ?</div>
+  <div class="cas-tag">Régime social</div>
+</div>
+
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p><strong>Mme Petit</strong> crée une société à l'IS avec un associé détenant 40% (elle détient 60%). Elle hésite sur la forme : SARL (elle serait gérante majoritaire) ou SAS (elle serait présidente). La société réalisera un <strong>bénéfice d'exploitation de 100 000 €</strong>. Elle souhaite se verser une <strong>rémunération nette de 40 000 €</strong>.</p>
+  <p style="margin-top:6px"><strong>Question :</strong> Comparez le coût total de sa rémunération en SARL (TNS) et en SAS (assimilée salariée). Quelle forme recommandez-vous ?</p>
+</div>
+
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type — Conseil fiscal</div>
+
+  <div class="analyse">
+    <div class="analyse-title">Calcul du coût total de rémunération</div>
+    <div class="grid2">
+      <div class="calc-box">
+        <strong style="color:#92400e">SARL — Gérant majoritaire (TNS)</strong>
+        <div class="calc-line"><span>Rémunération nette souhaitée</span><span>40 000 €</span></div>
+        <div class="calc-line"><span>Cotisations TNS (≈ 45% du net)</span><span>≈ 18 000 €</span></div>
+        <div class="calc-line eq"><span>Coût total pour la société</span><span>≈ 58 000 €</span></div>
+        <div class="calc-line"><span>Résultat IS résiduel</span><span>42 000 €</span></div>
+        <div class="calc-line"><span>IS PME (15% sur 42 000€)</span><span>6 300 €</span></div>
+        <div class="calc-line"><span>Couverture chômage</span><span>❌ Aucune</span></div>
+        <div class="calc-line"><span>Retraite</span><span>Moins favorable</span></div>
+      </div>
+      <div class="calc-box">
+        <strong style="color:#15803d">SAS — Présidente (Assimilée salariée)</strong>
+        <div class="calc-line"><span>Rémunération nette souhaitée</span><span>40 000 €</span></div>
+        <div class="calc-line"><span>Charges salariales + patronales (≈ 80%)</span><span>≈ 32 000 €</span></div>
+        <div class="calc-line eq"><span>Coût total pour la société</span><span>≈ 72 000 €</span></div>
+        <div class="calc-line"><span>Résultat IS résiduel</span><span>28 000 €</span></div>
+        <div class="calc-line"><span>IS PME (15%)</span><span>4 200 €</span></div>
+        <div class="calc-line"><span>Couverture chômage</span><span>❌ Non (sauf ARE)</span></div>
+        <div class="calc-line"><span>Retraite / prévoyance</span><span>✅ Régime général cadre</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Réponse type à recopier / adapter</div>
+    <p>Le choix entre SARL (gérant majoritaire, <span class="t">TNS</span>) et SAS (présidente, <span class="t">assimilée salariée</span>) se joue sur <strong>deux dimensions : le coût immédiat et la couverture sociale</strong>.</p>
+    <p style="margin-top:6px"><strong>Côté charges :</strong> Le statut TNS est moins coûteux en charges sociales à court terme (≈40-45% contre ≈75-85% pour l'assimilé salarié). Pour une même rémunération nette, la SARL "coûte" environ 14 000 € de moins à la société. Cela génère aussi un résultat IS résiduel plus élevé.</p>
+    <p style="margin-top:6px"><strong>Côté protection :</strong> Le statut d'assimilée salariée (SAS) offre une meilleure couverture : retraite du régime général, prévoyance cadre, indemnités journalières maladie plus favorables. Le statut TNS donne moins de droits pour un coût inférieur.</p>
+    <p style="margin-top:6px"><strong>Cas particulier — Dividendes :</strong> En SARL, si Mme Petit perçoit des dividendes au-delà de 10% du capital, ceux-ci sont soumis aux cotisations TNS (≈40%). En SAS, tous les dividendes sont soumis au seul PFU 30%. Si elle envisage des distributions importantes, la SAS est plus avantageuse.</p>
+    <div class="conclusion" style="margin-top:8px">
+      <div class="conclusion-title">🎯 Conclusion</div>
+      <p>Si <strong>la priorité est d'économiser sur les charges sociales</strong> → SARL (TNS). Si <strong>la priorité est la protection sociale maximale et les dividendes futurs</strong> → SAS. Dans le contexte d'une startup avec croissance espérée, la <strong>SAS est généralement recommandée</strong> pour sa flexibilité statutaire et l'absence du piège des 10% sur dividendes.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- CAS 6 — Rémunération vs Dividendes -->
+<!-- ============================================================ -->
+<div class="cas-header">
+  <div class="cas-num">CAS 6</div>
+  <div class="cas-title">Arbitrage Rémunération vs Dividendes (SASU à l'IS)</div>
+  <div class="cas-tag">Optimisation fiscale</div>
+</div>
+
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p><strong>M. Bernard</strong>, président de sa SASU à l'IS (assimilé salarié), a un résultat avant sa rémunération de <strong>100 000 €</strong>. Il souhaite retirer le maximum possible pour lui personnellement. Il hésite entre :</p>
+  <ul>
+    <li><strong>Option A :</strong> Tout en rémunération de président</li>
+    <li><strong>Option B :</strong> 40 000 € en rémunération + 60 000 € distribués en dividendes</li>
+  </ul>
+  <p>Son TMI est estimé à 30%. Il est célibataire, sans enfant.</p>
+  <p style="margin-top:6px"><strong>Question :</strong> Laquelle des deux options lui permet de retirer le plus "net des nets" ?</p>
+</div>
+
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type — Conseil fiscal</div>
+
+  <div class="analyse">
+    <div class="analyse-title">Comparaison des deux stratégies</div>
+    <div class="grid2">
+      <div class="calc-box">
+        <strong style="color:#dc2626">Option A — Tout en rémunération</strong>
+        <div class="calc-line"><span>Rémunération brute</span><span>100 000 €</span></div>
+        <div class="calc-line minus"><span>Charges sociales (≈75% du net)</span><span>≈ 44 000 €</span></div>
+        <div class="calc-line eq"><span>Rémunération nette</span><span>≈ 56 000 €</span></div>
+        <div class="calc-line minus"><span>IR sur 56 000 × 90% (abatt. 10%)</span><span>≈ 12 000 €</span></div>
+        <div class="calc-line eq"><span><strong>Net disponible</strong></span><span><strong>≈ 44 000 €</strong></span></div>
+        <div class="calc-line"><span>IS payé par société</span><span>0 €</span></div>
+      </div>
+      <div class="calc-box">
+        <strong style="color:#15803d">Option B — Mix rémunération + dividendes</strong>
+        <div class="calc-line"><span>Rémunération brute</span><span>40 000 €</span></div>
+        <div class="calc-line minus"><span>Charges sociales (≈75%)</span><span>≈ 17 600 €</span></div>
+        <div class="calc-line eq"><span>Rémunération nette</span><span>≈ 22 400 €</span></div>
+        <div class="calc-line"><span>Résultat fiscal restant</span><span>60 000 €</span></div>
+        <div class="calc-line minus"><span>IS (42 500×15% + 17 500×25%)</span><span>10 750 €</span></div>
+        <div class="calc-line eq"><span>Dividendes distribuables</span><span>49 250 €</span></div>
+        <div class="calc-line minus"><span>PFU 30% sur dividendes</span><span>14 775 €</span></div>
+        <div class="calc-line eq"><span>Dividendes nets</span><span>34 475 €</span></div>
+        <div class="calc-line minus"><span>IR sur rém. (TMI 30%)</span><span>≈ 3 300 €</span></div>
+        <div class="calc-line eq"><span><strong>Net disponible total</strong></span><span><strong>≈ 53 575 €</strong></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Réponse type à recopier / adapter</div>
+    <p>L'arbitrage entre rémunération et dividendes est un exercice classique d'optimisation fiscale pour le dirigeant d'une société à l'IS.</p>
+    <p style="margin-top:6px"><strong>La rémunération</strong> est déductible du résultat IS (avantage au niveau société) mais est soumise à des charges sociales lourdes (≈75-85% pour un assimilé salarié). Elle génère des droits sociaux (retraite, maladie).</p>
+    <p style="margin-top:6px"><strong>Les dividendes</strong> sont soumis à l'IS au niveau société (25% ou 15%), puis au <span class="t">PFU</span> de 30% au niveau de l'associé. Mais ils ne génèrent pas de charges sociales supplémentaires pour le président de SASU. La charge totale est : IS (15% sur premières tranches) + PFU 30% = charge combinée d'environ 40-42% vs ≈75% pour la rémunération.</p>
+    <p style="margin-top:6px"><strong>Résultat :</strong> L'option B (mix rémunération + dividendes) dégage environ <strong>9 500 € nets supplémentaires</strong> dans ce cas. La rémunération minimale est néanmoins conseillée pour constituer des droits retraite.</p>
+    <div class="conclusion" style="margin-top:8px">
+      <div class="conclusion-title">🎯 Conclusion</div>
+      <p><strong>Recommandation : Option B.</strong> Le mix optimal consiste généralement à se verser une rémunération suffisante pour valider des trimestres de retraite et couvrir ses besoins immédiats, puis à distribuer le surplus en dividendes (PFU 30%). Cette stratégie s'applique uniquement à la SASU/SAS — en SARL avec gérant majoritaire (TNS), les dividendes au-delà de 10% du capital subissent les cotisations TNS, ce qui change radicalement l'arbitrage.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- CAS 7 — Micro BNC vs Régime réel -->
+<!-- ============================================================ -->
+<div class="cas-header">
+  <div class="cas-num">CAS 7</div>
+  <div class="cas-title">Régime micro-BNC ou déclaration contrôlée (réel)</div>
+  <div class="cas-tag">Régime d'imposition · BNC</div>
+</div>
+
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p><strong>M. Faure</strong>, architecte indépendant (BNC), réalise un <strong>CA de 70 000 €</strong> (en dessous du seuil micro-BNC de 77 700 €). Ses charges professionnelles réelles s'élèvent à <strong>35 000 €</strong> (loyer du cabinet, salaire d'une assistante, logiciels, déplacements).</p>
+  <p style="margin-top:6px"><strong>Question :</strong> Doit-il opter pour le régime de la déclaration contrôlée (réel) ou rester en micro-BNC ?</p>
+</div>
+
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type — Conseil fiscal</div>
+
+  <div class="analyse">
+    <div class="analyse-title">Calcul comparatif</div>
+    <div class="grid2">
+      <div class="calc-box">
+        <strong>Micro-BNC</strong>
+        <div class="calc-line"><span>CA</span><span>70 000 €</span></div>
+        <div class="calc-line minus"><span>Abattement forfaitaire 34%</span><span>– 23 800 €</span></div>
+        <div class="calc-line eq"><span>Revenu imposable</span><span>46 200 €</span></div>
+        <div class="calc-line"><span>Charges réelles non déductibles</span><span>35 000 € perdus</span></div>
+      </div>
+      <div class="calc-box">
+        <strong>Déclaration contrôlée (réel)</strong>
+        <div class="calc-line"><span>CA (recettes encaissées)</span><span>70 000 €</span></div>
+        <div class="calc-line minus"><span>Charges réelles</span><span>– 35 000 €</span></div>
+        <div class="calc-line eq"><span>Revenu imposable</span><span>35 000 €</span></div>
+        <div class="calc-line"><span>Économie vs micro</span><span class="td-win">11 200 € de base en moins</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Réponse type à recopier / adapter</div>
+    <p>Le choix entre micro-BNC et <span class="t">déclaration contrôlée</span> repose sur une comparaison simple : est-ce que les charges réelles dépassent l'abattement forfaitaire de 34% ?</p>
+    <p style="margin-top:6px"><strong>Calcul :</strong> L'abattement micro-BNC représente 34% × 70 000 = <strong>23 800 €</strong>. Or, les charges réelles de M. Faure sont de <strong>35 000 €</strong>, soit 50% de son CA.</p>
+    <p style="margin-top:6px">Ses charges réelles (35 000 €) sont <strong>nettement supérieures</strong> à l'abattement forfaitaire (23 800 €). En micro-BNC, il "perdrait" 11 200 € de charges non prises en compte. Son revenu imposable serait de 46 200 € au lieu de 35 000 €, soit une <strong>surimposition d'environ 3 360 € à un TMI de 30%</strong>.</p>
+    <div class="conclusion" style="margin-top:8px">
+      <div class="conclusion-title">🎯 Conclusion</div>
+      <p><strong>La déclaration contrôlée est fortement recommandée.</strong> Règle simple : si charges réelles &gt; 34% du CA → régime réel obligatoirement plus avantageux. L'option réel implique une comptabilité de trésorerie (recettes encaissées – dépenses payées) et un engagement sur 2 ans renouvelable. Ce surcoût comptable est largement compensé par l'économie fiscale de M. Faure.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- CAS 8 — Immobilier IR vs IS -->
+<!-- ============================================================ -->
+<div class="cas-header">
+  <div class="cas-num">CAS 8</div>
+  <div class="cas-title">Investissement immobilier : IR (revenus fonciers) ou IS (SCI à l'IS) ?</div>
+  <div class="cas-tag">Immobilier · Structure</div>
+</div>
+
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p><strong>M. et Mme Leclerc</strong> (TMI 41%) souhaitent acquérir un immeuble de rapport pour <strong>500 000 €</strong> (dont 50 000 € de terrain), générant <strong>30 000 € de loyers annuels</strong>. Ils ont un emprunt avec des intérêts de <strong>12 000 €/an</strong> et des charges d'entretien de <strong>5 000 €/an</strong>. Ils envisagent de revendre dans <strong>20 ans</strong>.</p>
+  <p style="margin-top:6px"><strong>Question :</strong> Vaut-il mieux détenir cet immeuble en nom propre (IR, revenus fonciers) ou via une SCI à l'IS ?</p>
+</div>
+
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type — Conseil fiscal</div>
+
+  <div class="analyse">
+    <div class="analyse-title">Comparaison de la fiscalité courante</div>
+    <div class="grid2">
+      <div class="calc-box">
+        <strong>Nom propre — Revenus fonciers IR</strong>
+        <div class="calc-line"><span>Loyers bruts</span><span>30 000 €</span></div>
+        <div class="calc-line minus"><span>Intérêts emprunt</span><span>– 12 000 €</span></div>
+        <div class="calc-line minus"><span>Charges entretien</span><span>– 5 000 €</span></div>
+        <div class="calc-line eq"><span>Revenu net foncier</span><span>13 000 €</span></div>
+        <div class="calc-line"><span>IR (TMI 41%)</span><span>5 330 €</span></div>
+        <div class="calc-line"><span>PS (17,2%)</span><span>2 236 €</span></div>
+        <div class="calc-line eq"><span>Impôt total</span><span><strong>7 566 €</strong></span></div>
+        <div class="calc-line"><span>Amortissement immeuble</span><span>❌ Impossible</span></div>
+      </div>
+      <div class="calc-box">
+        <strong>SCI à l'IS</strong>
+        <div class="calc-line"><span>Loyers bruts</span><span>30 000 €</span></div>
+        <div class="calc-line minus"><span>Intérêts emprunt</span><span>– 12 000 €</span></div>
+        <div class="calc-line minus"><span>Charges entretien</span><span>– 5 000 €</span></div>
+        <div class="calc-line minus"><span>Amortissement (450 000÷30 ans)</span><span>– 15 000 €</span></div>
+        <div class="calc-line eq"><span>Résultat fiscal IS</span><span>– 2 000 € (déficit!)</span></div>
+        <div class="calc-line"><span>IS dû</span><span><strong>0 €</strong></span></div>
+        <div class="calc-line"><span>PS sur dividendes si distrib.</span><span>PFU 30%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Réponse type à recopier / adapter</div>
+    <p>Le choix entre détention en nom propre (revenus fonciers, IR) et via une SCI à l'IS présente des enjeux distincts selon l'horizon et la stratégie.</p>
+    <p style="margin-top:6px"><strong>Avantage IS à court terme — l'amortissement.</strong> La SCI à l'IS peut amortir l'immeuble (hors terrain), soit 450 000 € sur 30 ans = 15 000 €/an de charge déductible. Cela crée ici un résultat fiscal <em>négatif</em>, générant un IS nul. En IR, l'amortissement est impossible sur des revenus fonciers.</p>
+    <p style="margin-top:6px"><strong>Avantage IR à long terme — la plus-value de cession.</strong> Dans 20 ans, si l'immeuble est revendu, la plus-value en IR bénéficie des <span class="t">abattements pour durée de détention</span> : au-delà de 22 ans, exonération totale de l'IR (30 ans pour les PS). En SCI à l'IS, la plus-value est imposée comme une <span class="t">plus-value professionnelle</span> au taux normal IS (25%), sans abattement, sur la valeur nette comptable (très basse après amortissements cumulés → assiette de PV plus élevée).</p>
+    <div class="warn" style="margin-top:8px"><strong>Piège :</strong> plus la SCI à l'IS a amorti, plus la valeur nette comptable est basse, plus la PV de cession sera importante et imposable à 25%.</div>
+    <div class="conclusion" style="margin-top:8px">
+      <div class="conclusion-title">🎯 Conclusion</div>
+      <p>Avec un TMI à 41% et des loyers significatifs, <strong>la SCI à l'IS est avantageuse à court et moyen terme</strong> (IS nul grâce aux amortissements). Mais si une revente est prévue dans 20 ans, l'IR devient plus favorable grâce aux abattements de plus-value. <strong>La recommandation dépend donc de l'horizon d'investissement :</strong> stratégie de capitalisation long terme sans revente → IS. Revente à terme avec valorisation importante → IR.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- CAS 9 — PFU vs barème sur dividendes -->
+<!-- ============================================================ -->
+<div class="cas-header">
+  <div class="cas-num">CAS 9</div>
+  <div class="cas-title">PFU ou option barème progressif sur les dividendes ?</div>
+  <div class="cas-tag">IR · Revenus du capital</div>
+</div>
+
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p><strong>Mme Dupuis</strong>, retraitée, perçoit <strong>15 000 € de dividendes</strong> d'actions qu'elle détient. Par ailleurs, elle perçoit une pension de retraite de <strong>18 000 € nets</strong>. Elle est <strong>veuve, sans enfant</strong> (1 part). Elle vous demande s'il est préférable d'opter pour le <strong>barème progressif</strong> ou de rester au <span class="t">PFU</span> de 30% sur ses dividendes.</p>
+  <p style="margin-top:6px"><strong>Question :</strong> Analysez et comparez les deux options.</p>
+</div>
+
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type — Conseil fiscal</div>
+
+  <div class="analyse">
+    <div class="analyse-title">Calcul comparatif</div>
+    <div class="grid2">
+      <div class="calc-box">
+        <strong>Option A — PFU 30%</strong>
+        <div class="calc-line"><span>Dividendes</span><span>15 000 €</span></div>
+        <div class="calc-line"><span>PFU = 12,8% IR + 17,2% PS</span><span>4 500 €</span></div>
+        <div class="calc-line"><span>IR pension retraite (approx.)</span><span>≈ 1 430 €</span></div>
+        <div class="calc-line eq"><span>Total impôt</span><span>≈ 5 930 €</span></div>
+      </div>
+      <div class="calc-box">
+        <strong>Option B — Barème progressif</strong>
+        <div class="calc-line"><span>Pension nette imposable</span><span>18 000 €</span></div>
+        <div class="calc-line minus"><span>Abattement 10% (pensionnés)</span><span>– 1 800 €</span></div>
+        <div class="calc-line><span">Dividendes après abatt. 40%</span><span>9 000 €</span></div>
+        <div class="calc-line eq"><span>RNI total</span><span>25 200 €</span></div>
+        <div class="calc-line"><span>IR (barème 1 part, TMI 11%)</span><span>≈ 1 540 €</span></div>
+        <div class="calc-line"><span>PS 17,2% sur dividendes</span><span>2 580 €</span></div>
+        <div class="calc-line eq"><span>Total impôt</span><span>≈ 4 120 €</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Réponse type à recopier / adapter</div>
+    <p>L'option pour le <span class="t">barème progressif</span> est une option globale annuelle : elle s'applique à tous les revenus du capital du foyer (dividendes, intérêts, plus-values mobilières). Elle ne peut pas être sélective.</p>
+    <p style="margin-top:6px"><strong>Avantage de l'option barème ici :</strong> Mme Dupuis a un revenu modeste (pension de 18 000 €). Son <span class="t">TMI</span> est faible (11%, voire 0% sur certaines tranches). Avec l'option barème, les dividendes bénéficient d'un <strong>abattement de 40%</strong>, ramenant 15 000 € à 9 000 €. La CSG de 6,8% devient déductible l'année suivante (CSG déductible).</p>
+    <p style="margin-top:6px"><strong>Résultat :</strong> L'option barème génère une économie d'environ <strong>1 810 €</strong> dans ce cas, car le faible TMI (11%) est très inférieur au taux IR du PFU (12,8%), et l'abattement de 40% réduit significativement la base imposable.</p>
+    <div class="conclusion" style="margin-top:8px">
+      <div class="conclusion-title">🎯 Conclusion</div>
+      <p><strong>Option barème recommandée.</strong> Règle générale : l'option barème est avantageuse si le TMI du foyer est ≤ 14% (et souvent dès lors qu'il est à 11% avec l'abattement 40% sur dividendes). Au-dessus de 30%, le PFU 30% est presque toujours préférable. Pour les foyers non imposables, le barème est systématiquement plus favorable (IR = 0, seuls les PS de 17,2% sont dus).</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- CAS 10 — Résultat fiscal IS -->
+<!-- ============================================================ -->
+<div class="cas-header">
+  <div class="cas-num">CAS 10</div>
+  <div class="cas-title">Calcul du résultat fiscal IS — Réintégrations &amp; Déductions</div>
+  <div class="cas-tag">IS · Résultat imposable</div>
+</div>
+
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p>La <strong>SA Soleil</strong> (PME, CA 5 M€) présente un résultat comptable de <strong>200 000 €</strong> pour l'exercice clos le 31/12/N. Vous relevez les éléments suivants :</p>
+  <ul style="margin-top:6px">
+    <li>Amende fiscale comptabilisée en charges : <strong>5 000 €</strong></li>
+    <li>Amortissement d'un véhicule de tourisme (valeur 40 000 €, amort. 25% linéaire, CO₂ entre 50 et 160g) : <strong>10 000 € comptabilisés</strong></li>
+    <li>Cadeau client (1 bénéficiaire) : <strong>150 € TTC</strong></li>
+    <li>Dividendes perçus d'une filiale (régime mère-fille, participation 8% depuis 3 ans) : <strong>80 000 €</strong></li>
+    <li>IS N-1 comptabilisé en charges : <strong>30 000 €</strong></li>
+    <li>Provision pour pertes d'exploitation : <strong>15 000 €</strong></li>
+  </ul>
+  <p style="margin-top:6px"><strong>Question :</strong> Calculez le résultat fiscal et l'IS dû par la SA Soleil pour l'exercice N.</p>
+</div>
+
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type — Conseil fiscal</div>
+
+  <div class="analyse">
+    <div class="analyse-title">Analyse de chaque élément</div>
+    <table>
+      <tr><th>Élément</th><th>Traitement fiscal</th><th>Montant</th></tr>
+      <tr><td>Amende fiscale (5 000 €)</td><td class="td-lose">Jamais déductible (art. 39-2 CGI) → RÉINTÉGRATION</td><td class="td-lose">+ 5 000 €</td></tr>
+      <tr><td>Amortissement véhicule tourisme</td><td class="td-lose">Plafond CO₂ 50-160g = 18 300 €. Amorti sur 40 000€ → plafond 18 300 €. Dotation fiscale : 18 300 × 25% = 4 575 €. Dotation comptable : 10 000 €. Excédent non déductible : 10 000 – 4 575 = 5 425 € → RÉINTÉGRATION</td><td class="td-lose">+ 5 425 €</td></tr>
+      <tr><td>Cadeau client 150 € TTC</td><td class="td-lose">&gt; 73 € TTC → non déductible → RÉINTÉGRATION (la TVA aussi)</td><td class="td-lose">+ 150 €</td></tr>
+      <tr><td>Dividendes mère-fille (80 000 €)</td><td>Régime mère-fille applicable (participation ≥ 5%, ≥ 2 ans, IS). Exonération sauf QPFC 5%. DÉDUCTION du résultat : 80 000 €. Mais RÉINTÉGRATION QPFC : 80 000 × 5% = 4 000 €</td><td class="td-win">– 80 000 € + 4 000 €</td></tr>
+      <tr><td>IS N-1 comptabilisé (30 000 €)</td><td class="td-lose">L'IS n'est jamais déductible (art. 213 CGI) → RÉINTÉGRATION</td><td class="td-lose">+ 30 000 €</td></tr>
+      <tr><td>Provision pour pertes d'exploitation (15 000 €)</td><td class="td-lose">Provision pour pertes d'exploitation = expressément exclue (non déductible) → RÉINTÉGRATION</td><td class="td-lose">+ 15 000 €</td></tr>
+    </table>
+  </div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Calcul du résultat fiscal et IS</div>
+    <div class="calc-box">
+      <div class="calc-line"><span>Résultat comptable</span><span>200 000 €</span></div>
+      <div class="calc-line plus"><span>Amende fiscale</span><span>+ 5 000 €</span></div>
+      <div class="calc-line plus"><span>Amortissement excédentaire véhicule (10 000 – 4 575)</span><span>+ 5 425 €</span></div>
+      <div class="calc-line plus"><span>Cadeau non déductible</span><span>+ 150 €</span></div>
+      <div class="calc-line plus"><span>QPFC dividendes mère-fille (80 000 × 5%)</span><span>+ 4 000 €</span></div>
+      <div class="calc-line plus"><span>IS N-1 non déductible</span><span>+ 30 000 €</span></div>
+      <div class="calc-line plus"><span>Provision non déductible (pertes d'exploitation)</span><span>+ 15 000 €</span></div>
+      <div class="calc-line minus"><span>Dividendes mère-fille exonérés</span><span>– 80 000 €</span></div>
+      <div class="calc-line eq"><span>Résultat fiscal</span><span><strong>179 575 €</strong></span></div>
+    </div>
+    <div class="calc-box" style="margin-top:8px">
+      <div class="calc-line"><span>IS sur 42 500 € × 15% (taux PME)</span><span>6 375 €</span></div>
+      <div class="calc-line"><span>IS sur (179 575 – 42 500) × 25%</span><span>34 268 €</span></div>
+      <div class="calc-line eq"><span><strong>IS total dû</strong></span><span><strong>40 643 €</strong></span></div>
+    </div>
+    <div class="conclusion" style="margin-top:8px">
+      <div class="conclusion-title">🎯 Méthode à retenir</div>
+      <p>Pour chaque charge ou produit : (1) Est-ce que la loi l'exclut expressément ? → Réintégration. (2) Est-ce que les 3 conditions cumulatives sont remplies ? (diminution actif net + intérêt exploitation + comptabilisée/justifiée). (3) Existe-t-il un régime de faveur (mère-fille, PV LT…) ? → Déduction.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- CAS 11 — Piège 10% dividendes TNS -->
+<!-- ============================================================ -->
+<div class="cas-header">
+  <div class="cas-num">CAS 11</div>
+  <div class="cas-title">Dividendes et piège des 10% pour un gérant TNS (SARL)</div>
+  <div class="cas-tag">SARL · TNS · Dividendes</div>
+</div>
+
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p><strong>M. Renard</strong> est gérant majoritaire de la <strong>SARL Renard &amp; Fils</strong>. Capital social : <strong>5 000 €</strong>. Compte courant d'associé : <strong>0 €</strong>. La SARL dégage un bénéfice après IS de <strong>100 000 €</strong>. M. Renard souhaite tout distribuer en dividendes.</p>
+  <p style="margin-top:6px"><strong>Question :</strong> Calculez l'imposition réelle des dividendes et commentez.</p>
+</div>
+
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type — Conseil fiscal</div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Réponse type à recopier / adapter</div>
+    <p>La situation de M. Renard illustre le <strong>piège des 10%</strong> prévu à l'article L. 131-6 du Code de la Sécurité Sociale, qui s'applique aux gérants majoritaires de SARL et EURL.</p>
+    <p style="margin-top:6px"><strong>Calcul du seuil :</strong></p>
+    <ul>
+      <li>Capital social : 5 000 €</li>
+      <li>Compte courant d'associé : 0 €</li>
+      <li>Seuil = 10% × (5 000 + 0) = <strong>500 €</strong></li>
+    </ul>
+    <div class="calc-box" style="margin-top:8px">
+      <div class="calc-line"><span>Dividendes distribués</span><span>100 000 €</span></div>
+      <div class="calc-line"><span>Fraction ≤ seuil 10% → PFU 30%</span><span>500 €</span></div>
+      <div class="calc-line"><span>Fraction > seuil → Cotisations TNS ≈ 40%</span><span>99 500 €</span></div>
+      <div class="calc-line"><span>Cotisations TNS dues</span><span>≈ 39 800 €</span></div>
+      <div class="calc-line"><span>IR sur dividendes (après cotisations)</span><span>à calculer</span></div>
+      <div class="calc-line eq"><span>Coût total charges sociales</span><span><strong>≈ 39 800 €</strong></span></div>
+    </div>
+    <p style="margin-top:8px"><strong>Commentaire :</strong> Avec un capital social de seulement 5 000 €, presque l'intégralité des dividendes est soumise aux cotisations TNS. L'optimisation via les dividendes est impossible dans cette configuration. La stratégie dividendes ne fonctionne qu'en SARL si le capital social est très élevé (pour que 10% = montant significatif) ou si les dividendes sont faibles.</p>
+    <div class="conclusion" style="margin-top:8px">
+      <div class="conclusion-title">🎯 Recommandations</div>
+      <p><strong>Option 1 :</strong> Augmenter le capital social pour relever le seuil des 10% (mais cela nécessite d'immobiliser des fonds).</p>
+      <p><strong>Option 2 :</strong> Transformer la SARL en SASU → les dividendes ne seront plus soumis aux cotisations TNS (PFU 30% uniquement). C'est souvent la meilleure option si les dividendes représentent une part importante de la rémunération.</p>
+      <p><strong>Option 3 :</strong> Verser des rémunérations (déductibles IS) plutôt que des dividendes.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- CAS 12 — Quel régime TVA -->
+<!-- ============================================================ -->
+<div class="cas-header">
+  <div class="cas-num">CAS 12</div>
+  <div class="cas-title">Quel régime de TVA choisir ? (Franchise, RSI, ou Réel Normal)</div>
+  <div class="cas-tag">TVA · Régimes</div>
+</div>
+
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p>Trois situations distinctes :</p>
+  <ul style="margin-top:6px">
+    <li><strong>A — M. Tran</strong> : consultant freelance, CA 30 000 €/an, peu d'achats professionnels. Clients principalement des particuliers.</li>
+    <li><strong>B — SARL Commerce Plus</strong> : vente de biens, CA 200 000 €, TVA annuelle estimée à 12 000 €. Clients B2B.</li>
+    <li><strong>C — SAS Industrie Fraîche</strong> : fabricant, CA 1 500 000 €, TVA mensuelle élevée (investissements importants). Crédits de TVA fréquents.</li>
+  </ul>
+  <p style="margin-top:6px"><strong>Question :</strong> Pour chacun, quel régime TVA s'applique ? Quel conseil donneriez-vous ?</p>
+</div>
+
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type — Conseil fiscal</div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Réponse type à recopier / adapter</div>
+
+    <p><strong>Situation A — M. Tran (CA 30 000 €, services, clients particuliers)</strong></p>
+    <p>CA de 30 000 € &lt; seuil services franchise (36 800 €) → <span class="t">Franchise en base</span> s'applique par défaut. M. Tran ne facture pas la TVA (mention "TVA non applicable, art. 293 B CGI") et ne la déclare pas. Il n'a pas de droit à déduction sur ses achats. <strong>Conseil :</strong> Ce régime est parfait si ses clients sont des particuliers (qui ne récupèrent pas la TVA de toute façon). En revanche, s'il avait des clients professionnels (B2B), une option TVA serait envisageable pour leur permettre de récupérer la TVA sur leurs achats. À surveiller pour ne pas dépasser 36 800 € (risque de bascule en cours d'année).</p>
+
+    <hr>
+
+    <p style="margin-top:8px"><strong>Situation B — SARL Commerce Plus (CA 200 000 €, TVA &lt; 15 000 €)</strong></p>
+    <p>CA 200 000 € entre les seuils ventes franchise (91 900 €) et seuil RSI (840 000 €) et TVA annuelle &lt; 15 000 € → <span class="t">Régime Simplifié d'Imposition (RSI)</span> applicable. Une déclaration annuelle (CA12) avec 2 acomptes : 55% en juillet et 40% en décembre, régularisation au printemps suivant. <strong>Conseil :</strong> Le RSI est un bon équilibre simplicité/conformité pour une PME. Si la société connaît de fortes variations saisonnières ou des crédits de TVA fréquents, une option pour le régime normal (CA3) peut être envisagée pour mieux gérer la trésorerie.</p>
+
+    <hr>
+
+    <p style="margin-top:8px"><strong>Situation C — SAS Industrie Fraîche (CA 1,5 M€, crédits TVA fréquents)</strong></p>
+    <p>CA 1 500 000 € &gt; seuil RSI ventes (840 000 €) → <span class="t">Régime Normal (Réel Normal)</span> obligatoire. Déclarations mensuelles CA3. <strong>Conseil :</strong> Avec des crédits de TVA fréquents (investissements importants), le régime normal permet de demander un remboursement mensuel dès que le crédit atteint 760 €. C'est un enjeu de trésorerie majeur. Au RSI, il faudrait attendre la régularisation annuelle. Le régime normal est ici très avantageux.</p>
+
+    <div class="conclusion" style="margin-top:8px">
+      <div class="conclusion-title">🎯 Règle de décision TVA</div>
+      <table>
+        <tr><th>CA HT (services)</th><th>Régime</th><th>Avantage</th></tr>
+        <tr><td>&lt; 36 800 €</td><td>Franchise en base</td><td>Aucune déclaration, simple — mais pas de droit à déduction</td></tr>
+        <tr><td>36 800 → 254 000 €</td><td>RSI (CA12)</td><td>Déclaration annuelle, simple</td></tr>
+        <tr><td>&gt; 254 000 €</td><td>Réel normal (CA3)</td><td>Gestion fine, remboursements crédit mensuels</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- CAS 13 — EI vs SARL pour profession libérale -->
+<!-- ============================================================ -->
+<div class="cas-header">
+  <div class="cas-num">CAS 13</div>
+  <div class="cas-title">EI ou SARL — Profession libérale à revenu croissant</div>
+  <div class="cas-tag">Structure · BNC · IS</div>
+</div>
+
+<div class="enonce">
+  <div class="enonce-title">📋 Énoncé</div>
+  <p><strong>Mme Azoulay</strong>, avocate, exerce en nom propre (EI, BNC). Son CA est passé de <strong>120 000 € à 180 000 €</strong> en 3 ans. Son TMI est désormais à <strong>41 %</strong>. Elle consacre <strong>50 000 € à ses charges</strong> et souhaite capitaliser le reste dans la société (pas de besoin immédiat de tout distribuer). Elle envisage de s'associer avec une collègue dans 2 ans.</p>
+  <p style="margin-top:6px"><strong>Question :</strong> Faut-il qu'elle reste en EI (BNC) ou qu'elle crée une SELAS (ou SAS) à l'IS ?</p>
+</div>
+
+<div class="corrige">
+  <div class="corrige-title">✅ Corrigé type — Conseil fiscal</div>
+
+  <div class="analyse">
+    <div class="analyse-title">Comparaison fiscale</div>
+    <div class="grid2">
+      <div class="calc-box">
+        <strong>EI (BNC, déclaration contrôlée)</strong>
+        <div class="calc-line"><span>CA</span><span>180 000 €</span></div>
+        <div class="calc-line minus"><span>Charges réelles</span><span>– 50 000 €</span></div>
+        <div class="calc-line eq"><span>Bénéfice BNC (= revenu imposable)</span><span>130 000 €</span></div>
+        <div class="calc-line"><span>TMI (tranche 41%)</span><span>41%</span></div>
+        <div class="calc-line minus"><span>IR estimé (sur portion 41%)</span><span>≈ 28 000 €</span></div>
+        <div class="calc-line minus"><span>Cotisations TNS (≈ 45%)</span><span>≈ 58 500 €</span></div>
+        <div class="calc-line eq"><span>Revenu net disponible</span><span>≈ 43 500 €</span></div>
+      </div>
+      <div class="calc-box">
+        <strong>SELAS/SAS à l'IS</strong>
+        <div class="calc-line"><span>CA</span><span>180 000 €</span></div>
+        <div class="calc-line minus"><span>Charges</span><span>– 50 000 €</span></div>
+        <div class="calc-line minus"><span>Rémunération présidente</span><span>– 60 000 €</span></div>
+        <div class="calc-line eq"><span>Résultat IS</span><span>70 000 €</span></div>
+        <div class="calc-line"><span>IS (42 500×15% + 27 500×25%)</span><span>13 250 €</span></div>
+        <div class="calc-line"><span>Réserves constituées (non imposées)</span><span>56 750 €</span></div>
+        <div class="calc-line"><span>IR sur rém. (TMI réduit)</span><span>≈ 10 000 €</span></div>
+        <div class="calc-line eq"><span>Net perçu + réserves</span><span>≈ 86 750 €</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="redac">
+    <div class="redac-title">✍️ Réponse type à recopier / adapter</div>
+    <p>La situation de Mme Azoulay est typique d'une professionnelle libérale dont la croissance du CA entraîne une imposition de plus en plus lourde à l'IR.</p>
+    <p style="margin-top:6px"><strong>Problème de l'EI à ce niveau :</strong> Avec un bénéfice BNC de 130 000 €, Mme Azoulay atteint la tranche à 41%. Par ailleurs, les cotisations <span class="t">TNS</span> sont prélevées sur l'ensemble du bénéfice, sans possibilité de les "optimiser" autrement. En EI, <em>tout le bénéfice est imposé chez elle, même si elle ne consomme pas tout</em>.</p>
+    <p style="margin-top:6px"><strong>Avantage de la SELAS/SAS à l'IS :</strong></p>
+    <ul>
+      <li><strong>Capitalisation :</strong> Elle peut laisser des bénéfices dans la société (imposés à 15% IS PME) sans les distribuer immédiatement. Elle ne paie l'IR que sur ce qu'elle se verse vraiment.</li>
+      <li><strong>Optimisation de la rémunération :</strong> En se versant 60 000 € de rémunération, elle ramène son TMI personnel à 30% au lieu de 41%.</li>
+      <li><strong>Préparation à l'association :</strong> La SAS permet l'entrée d'une nouvelle associée facilement (parts sociales, pacte d'associés), impossible en EI.</li>
+      <li><strong>Statut social :</strong> Présidente de SAS = assimilée salariée, meilleure protection sociale.</li>
+    </ul>
+    <div class="conclusion" style="margin-top:8px">
+      <div class="conclusion-title">🎯 Conclusion</div>
+      <p><strong>La création d'une SELAS ou SAS à l'IS est fortement recommandée.</strong> Elle permet de réduire la pression fiscale immédiate (IS 15% vs IR 41%), de capitaliser pour l'avenir et d'anticiper l'association future. C'est la transition naturelle d'un professionnel libéral dont l'activité prend de l'ampleur. Le moment optimal pour basculer : quand le TMI dépasse 30% et que tout le bénéfice n'est pas consommé immédiatement.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- SYNTHÈSE GÉNÉRALE -->
+<!-- ============================================================ -->
+<div class="cas-header" style="margin-top:24px;background:#374151">
+  <div class="cas-num" style="background:#10b981">SYNTHÈSE</div>
+  <div class="cas-title">Tableau décisionnel — Toutes les règles en un coup d'œil</div>
+</div>
+<div style="background:white;border:1px solid #e2e8f0;border-top:none;border-radius:0 0 8px 8px;padding:14px">
+
+  <table>
+    <tr><th>Question posée</th><th>Si... → alors</th><th>Mot-clé à citer</th></tr>
+    <tr><td>EI ou société ?</td><td>CA faible, simple → EI micro. CA croissant, associés futurs → société</td><td>Personnalité morale, responsabilité limitée</td></tr>
+    <tr><td>SASU ou SARL ?</td><td>Levée de fonds → SASU. Charges sociales à minimiser → SARL (TNS). Dividendes importants → SASU (pas piège 10%)</td><td>TNS / Assimilé salarié, BSPCE, PFU 30%</td></tr>
+    <tr><td>IR ou IS ?</td><td>Bénéfice faible, pertes à déduire → IR. Bénéfice fort, réinvestissement → IS (15% PME)</td><td>Opacité / transparence fiscale</td></tr>
+    <tr><td>Micro ou réel ?</td><td>Charges réelles &gt; abattement forfaitaire → régime réel obligatoirement plus avantageux</td><td>Abattement forfaitaire, charges réelles</td></tr>
+    <tr><td>Versement libératoire ?</td><td>TMI ≥ 11% et RFR N-2 ≤ 28 797 €/part → OUI. Foyer non imposable → NON</td><td>TMI, RFR, taux VL (1%, 1,7%, 2,2%)</td></tr>
+    <tr><td>Rémunération ou dividendes ?</td><td>SASU → dividendes (PFU 30% sans cotisations). SARL → piège 10% → préférer rémunération</td><td>Seuil 10%, PFU, cotisations TNS</td></tr>
+    <tr><td>PFU ou barème ?</td><td>TMI ≤ 11% → barème (abatt. 40% dividendes). TMI ≥ 30% → PFU généralement</td><td>Abattement 40%, CSG déductible 6,8%</td></tr>
+    <tr><td>Immo IR ou IS ?</td><td>Revenus courants + TMI élevé → IS (amortissement). Revente dans &lt;22 ans → IR (abattements PV)</td><td>Amortissement, PV professionnelle, abattement durée détention</td></tr>
+    <tr><td>Quel régime TVA ?</td><td>CA &lt; seuil → franchise. CA intermédiaire → RSI. CA &gt; ou crédits fréquents → réel normal</td><td>Franchise, RSI (CA12), RN (CA3), crédit de TVA</td></tr>
+    <tr><td>Charge déductible IS ?</td><td>3 conditions : diminution actif net + intérêt exploitation + comptabilisée/justifiée</td><td>Réintégration extra-comptable, 2058-A</td></tr>
+  </table>
+
+  <div style="margin-top:14px;background:#faf5ff;border-left:4px solid #7c3aed;padding:10px 14px;border-radius:0 6px 6px 0">
+    <div style="font-weight:700;color:#6c2eb9;font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Structure d'une réponse de conseil fiscal parfaite</div>
+    <ul>
+      <li><strong>1. Identifier la situation :</strong> qui, quelle activité, quel CA, quel TMI, seul ou à plusieurs ?</li>
+      <li><strong>2. Vérifier les conditions :</strong> accès à tel régime, seuils, options disponibles.</li>
+      <li><strong>3. Chiffrer les deux options</strong> (même approximativement) pour comparer.</li>
+      <li><strong>4. Peser les avantages/inconvénients</strong> au-delà du pur calcul (protection sociale, flexibilité future, complexité).</li>
+      <li><strong>5. Conclure clairement :</strong> "Je recommande X car..." + mentionner les limites ou conditions de ce conseil.</li>
+    </ul>
+  </div>
+
+</div>
+
+<div style="text-align:center;padding:16px;color:#64748b;font-size:11px;margin-top:16px">
+  13 cas pratiques · Corrigés types rédigés · Fiscalité Master — Bonne chance ! 🎯
+</div>
+
+</div>
+</body>
+</html>
