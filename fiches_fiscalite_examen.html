@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiches Fiscalité — Examen</title>
+<style>
+  :root {
+    --term: #6c2eb9;
+    --method-bg: #fffbeb;
+    --method-border: #f59e0b;
+    --ex-bg: #f0fdf4;
+    --ex-border: #22c55e;
+    --warn-bg: #fef2f2;
+    --warn-border: #ef4444;
+    --info-bg: #eff6ff;
+    --info-border: #3b82f6;
+    --navy: #1e3a5f;
+    --dark: #1f2937;
+    --step: #d97706;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 12.5px;
+    color: #1f2937;
+    background: #f8fafc;
+    line-height: 1.5;
+  }
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  /* COVER */
+  .cover {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+    color: white;
+    padding: 32px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .cover h1 { font-size: 26px; margin-bottom: 8px; }
+  .cover p { font-size: 13px; opacity: 0.85; }
+
+  /* SECTION HEADERS */
+  .section {
+    background: var(--navy);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px 8px 0 0;
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-num {
+    background: rgba(255,255,255,0.2);
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+  }
+
+  .card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 0 0 8px 8px;
+    padding: 14px;
+    margin-bottom: 4px;
+  }
+
+  /* SUBSECTION */
+  .sub {
+    background: #e0e7ff;
+    color: #1e3a8a;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    margin: 12px 0 6px 0;
+    display: inline-block;
+  }
+
+  /* TERM (purple) */
+  .t { color: var(--term); font-weight: 700; }
+  .ts { color: var(--term); font-style: italic; }
+
+  /* BOXES */
+  .method {
+    background: var(--method-bg);
+    border-left: 4px solid var(--method-border);
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+  }
+  .method .title {
+    color: #92400e;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .example {
+    background: var(--ex-bg);
+    border-left: 4px solid var(--ex-border);
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+  }
+  .example .title {
+    color: #14532d;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+
+  .warn {
+    background: var(--warn-bg);
+    border-left: 4px solid var(--warn-border);
+    border-radius: 0 6px 6px 0;
+    padding: 8px 14px;
+    margin: 8px 0;
+  }
+  .warn .title {
+    color: #991b1b;
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+  }
+
+  .info {
+    background: var(--info-bg);
+    border-left: 4px solid var(--info-border);
+    border-radius: 0 6px 6px 0;
+    padding: 8px 14px;
+    margin: 8px 0;
+  }
+
+  /* STEPS */
+  .steps { counter-reset: step; }
+  .step {
+    display: flex;
+    gap: 10px;
+    margin: 6px 0;
+    align-items: flex-start;
+  }
+  .step-num {
+    background: var(--step);
+    color: white;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    font-weight: 700;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .step-content { flex: 1; }
+  .step-label { font-weight: 700; color: #92400e; }
+
+  /* TABLES */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    margin: 8px 0;
+  }
+  th {
+    background: var(--navy);
+    color: white;
+    padding: 6px 8px;
+    text-align: left;
+    font-size: 11px;
+  }
+  td {
+    padding: 5px 8px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  tr:hover td { background: #eff6ff; }
+  .td-good { color: #15803d; font-weight: 600; }
+  .td-bad { color: #dc2626; }
+  .td-mid { color: #d97706; }
+
+  /* FORMULA */
+  .formula {
+    background: #fafafa;
+    border: 2px dashed #94a3b8;
+    border-radius: 6px;
+    padding: 8px 14px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 13px;
+    color: #1e3a5f;
+    margin: 8px 0;
+  }
+
+  /* GRID */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+  /* TAGS */
+  .tag {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 1px 7px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    margin: 1px;
+  }
+  .tag-r { background: #fee2e2; color: #991b1b; }
+  .tag-g { background: #dcfce7; color: #15803d; }
+  .tag-y { background: #fef3c7; color: #92400e; }
+
+  /* BAREME */
+  .bareme { display: flex; gap: 4px; margin: 8px 0; flex-wrap: wrap; }
+  .tranche {
+    flex: 1;
+    min-width: 80px;
+    text-align: center;
+    padding: 8px 4px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  .t0 { background: #dcfce7; color: #15803d; }
+  .t11 { background: #fef3c7; color: #92400e; }
+  .t30 { background: #ffedd5; color: #c2410c; }
+  .t41 { background: #fee2e2; color: #991b1b; }
+  .t45 { background: #fce7f3; color: #9d174d; }
+  .tranche small { display: block; font-size: 9px; font-weight: 400; }
+
+  /* CALC BOX */
+  .calc { font-family: 'Courier New', monospace; font-size: 12px; }
+  .calc-line { padding: 2px 0; border-bottom: 1px solid #e2e8f0; }
+  .calc-line:last-child { border-bottom: 2px solid #1e3a5f; font-weight: 700; }
+  .calc-line.add::before { content: "+ "; color: #15803d; font-weight: 700; }
+  .calc-line.sub::before { content: "– "; color: #dc2626; font-weight: 700; }
+  .calc-line.eq::before { content: "= "; color: #1e3a5f; font-weight: 700; }
+  .calc-right { float: right; }
+
+  /* PRINT */
+  @media print {
+    body { background: white; font-size: 11px; }
+    .page { padding: 8px; max-width: 100%; }
+    .cover { padding: 16px; margin-bottom: 12px; }
+    .section { page-break-before: auto; }
+    .card { page-break-inside: avoid; }
+    .grid2, .grid3 { break-inside: avoid; }
+  }
+
+  hr { border: none; border-top: 2px solid #e2e8f0; margin: 14px 0; }
+  ul { padding-left: 18px; }
+  li { margin: 2px 0; }
+  p { margin: 4px 0; }
+  strong { color: #1f2937; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<div class="cover">
+  <h1>📚 FICHES FISCALITÉ — PARTIEL</h1>
+  <p>IR · IS · Structures juridiques · Résultat imposable · TVA</p>
+  <p style="margin-top:6px; font-size:11px">Toutes méthodes + exemples chiffrés · Termes définis en <span style="color:#c4b5fd">violet</span></p>
+</div>
+
+<!-- ============================================================ -->
+<!-- FICHE 1 — IR FONDAMENTAUX -->
+<!-- ============================================================ -->
+<div class="section"><span class="section-num">FICHE 1</span> IMPÔT SUR LE REVENU (IR) — Fondamentaux</div>
+<div class="card">
+
+  <div class="sub">Définitions clés</div>
+  <p><span class="t">IR (Impôt sur le Revenu)</span> = impôt personnel, <strong>progressif</strong>, qui frappe les personnes physiques sur leurs revenus annuels. Il est familiarisé (on calcule par <span class="t">foyer fiscal</span>).</p>
+  <p><span class="t">Foyer fiscal</span> = unité d'imposition : contribuable + conjoint/partenaire PACS + enfants à charge.</p>
+  <p><span class="t">Barème progressif</span> = on n'applique PAS un seul taux sur tout le revenu. Chaque tranche est taxée à son propre taux. Le <span class="t">TMI (Taux Marginal d'Imposition)</span> = taux de la tranche la plus haute atteinte.</p>
+
+  <hr>
+
+  <div class="method">
+    <div class="title">⚙️ MÉTHODE — Calcul de l'IR en 6 étapes</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><span class="step-label">Revenus catégoriels</span> — Calculer le revenu NET dans chaque catégorie (TS, BIC, BNC, RF, RCM, PV, BA, Art.62). Chaque catégorie a ses propres règles.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><span class="step-label">Revenu Brut Global (RBG)</span> — Additionner tous les revenus nets catégoriels. RBG = somme des catégories.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><span class="step-label">Revenu Net Imposable (RNI)</span> — RBG – <span class="t">charges déductibles</span> (CSG déductible, pensions alimentaires versées, épargne retraite PERCO…).</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><span class="step-label">Quotient familial</span> — RNI ÷ nombre de parts (selon situation de famille). → On obtient le <em>quotient</em>.</div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-content"><span class="step-label">Barème progressif</span> — Appliquer le barème sur le quotient → impôt pour 1 part.</div></div>
+      <div class="step"><div class="step-num">6</div><div class="step-content"><span class="step-label">Impôt net</span> — (Impôt 1 part × nb parts) – plafond <span class="t">QF</span> – <span class="t">décote</span> – réductions/crédits d'impôt = <strong>IR à payer</strong>.</div></div>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="sub">Le barème 2024 (tranches annuelles)</div>
+  <div class="bareme">
+    <div class="tranche t0"><div>0 %</div><small>0 → ~11 500 €</small></div>
+    <div class="tranche t11"><div>11 %</div><small>~11 500 → ~29 000 €</small></div>
+    <div class="tranche t30"><div>30 %</div><small>~29 000 → ~83 000 €</small></div>
+    <div class="tranche t41"><div>41 %</div><small>~83 000 → ~180 000 €</small></div>
+    <div class="tranche t45"><div>45 %</div><small>&gt; 180 000 €</small></div>
+  </div>
+
+  <div class="example">
+    <div class="title">📊 Exemple chiffré complet — Couple + 2 enfants</div>
+    <div class="calc">
+      <div class="calc-line">Salaire net imposable M. (après abatt. 10%) <span class="calc-right">48 000 €</span></div>
+      <div class="calc-line add">Revenus fonciers nets <span class="calc-right">6 000 €</span></div>
+      <div class="calc-line eq">Revenu Net Imposable <span class="calc-right">54 000 €</span></div>
+      <div class="calc-line">Nb de parts (couple + 2 enfants) <span class="calc-right">3 parts</span></div>
+      <div class="calc-line">Quotient familial (54 000 / 3) <span class="calc-right">18 000 €</span></div>
+      <div class="calc-line">Barème sur 18 000 € : (18 000 – 11 500) × 11% <span class="calc-right">715 €</span></div>
+      <div class="calc-line">× 3 parts <span class="calc-right"><strong>2 145 €</strong></span></div>
+    </div>
+    <p style="margin-top:6px;font-size:11px">→ Taux effectif : 2 145 / 54 000 = <strong>4 %</strong> (bien inférieur au TMI de 11 %)</p>
+  </div>
+
+  <hr>
+
+  <div class="sub">Les 8 catégories de revenus</div>
+  <table>
+    <tr><th>Sigle</th><th>Catégorie</th><th>Qui ?</th><th>Régime fiscal</th></tr>
+    <tr><td><span class="t">TS</span></td><td>Traitements &amp; Salaires</td><td>Salariés, retraités</td><td>Abattement forfaitaire 10 % (ou frais réels)</td></tr>
+    <tr><td><span class="t">BIC</span></td><td>Bénéfices Industriels &amp; Commerciaux</td><td>Commerçants, artisans, loueurs meublés</td><td>Micro-BIC ou réel</td></tr>
+    <tr><td><span class="t">BNC</span></td><td>Bénéfices Non Commerciaux</td><td>Professions libérales (médecin, avocat…)</td><td>Micro-BNC ou déclaration contrôlée</td></tr>
+    <tr><td><span class="t">BA</span></td><td>Bénéfices Agricoles</td><td>Exploitants agricoles</td><td>Régimes spécifiques</td></tr>
+    <tr><td><span class="t">RF</span></td><td>Revenus Fonciers</td><td>Bailleurs de locations nues</td><td>Micro-foncier (abatt. 30%) ou réel</td></tr>
+    <tr><td><span class="t">RCM</span></td><td>Revenus de Capitaux Mobiliers</td><td>Dividendes, intérêts</td><td>PFU 30% par défaut (option barème)</td></tr>
+    <tr><td><span class="t">PV</span></td><td>Plus-Values des particuliers</td><td>Cessions de titres, immeubles</td><td>PFU 30% (mobilier) / 19%+PS (immo)</td></tr>
+    <tr><td><span class="t">Art.62</span></td><td>Rémunérations de dirigeants</td><td>Gérants maj. de SARL, assoc. gérants</td><td>Comme TS, abattement 10%</td></tr>
+  </table>
+
+  <hr>
+
+  <div class="sub">Zoom — Traitements &amp; Salaires (TS)</div>
+  <div class="calc">
+    <div class="calc-line">Salaire brut annuel <span class="calc-right">50 000 €</span></div>
+    <div class="calc-line sub">Cotisations salariales <span class="calc-right">– 11 000 €</span></div>
+    <div class="calc-line sub">CSG déductible (6,8 %) <span class="calc-right">– 3 332 €</span></div>
+    <div class="calc-line eq">Salaire net fiscal <span class="calc-right">35 668 €</span></div>
+    <div class="calc-line sub">Abattement forfaitaire 10 % (frais pro) <span class="calc-right">– 3 567 €</span></div>
+    <div class="calc-line eq">Net imposable <span class="calc-right"><strong>≈ 32 101 €</strong></span></div>
+  </div>
+  <div class="info"><strong>Option :</strong> à la place de l'abattement 10%, le contribuable peut déduire ses <span class="t">frais réels</span> (déplacements, repas pros…) s'ils sont supérieurs.</div>
+
+  <hr>
+
+  <div class="sub">BIC vs BNC — Régimes micro</div>
+  <table>
+    <tr><th>Régime</th><th>Activité</th><th>Seuil CA (HT)</th><th>Abattement forfaitaire</th></tr>
+    <tr><td><span class="t">Micro-BIC</span> ventes</td><td>Vente de marchandises, hébergement</td><td>188 700 €</td><td class="td-good">71 %</td></tr>
+    <tr><td><span class="t">Micro-BIC</span> services</td><td>Prestations de services BIC</td><td>77 700 €</td><td class="td-mid">50 %</td></tr>
+    <tr><td><span class="t">Micro-BNC</span></td><td>Activités libérales</td><td>77 700 €</td><td class="td-bad">34 %</td></tr>
+  </table>
+  <p><strong>Principe :</strong> Pas de charges réelles déductibles. Revenu imposable = CA × (1 – abattement).</p>
+  <div class="example">
+    <div class="title">📊 Exemple Micro-BNC</div>
+    <p>Consultant, CA = 50 000 € → imposable = 50 000 × (1 – 34%) = <strong>33 000 €</strong></p>
+  </div>
+
+  <hr>
+
+  <div class="sub">Le quotient familial</div>
+  <table>
+    <tr><th>Situation</th><th>Nb de parts</th></tr>
+    <tr><td>Célibataire / divorcé sans enfant</td><td>1 part</td></tr>
+    <tr><td>Marié / Pacsé sans enfant</td><td>2 parts</td></tr>
+    <tr><td>Marié / Pacsé + 1 enfant</td><td>2,5 parts</td></tr>
+    <tr><td>Marié / Pacsé + 2 enfants</td><td>3 parts</td></tr>
+    <tr><td>Chaque enfant à partir du 3e</td><td>+1 part entière</td></tr>
+    <tr><td>Parent isolé + 1 enfant</td><td>2 parts</td></tr>
+  </table>
+  <div class="warn"><div class="title">⚠️ Plafond du QF</div>L'avantage fiscal par demi-part est plafonné à ~1 700 € par demi-part supplémentaire (limite pour les revenus élevés).</div>
+
+  <hr>
+
+  <div class="sub">PFU (Flat Tax) — Revenus du capital</div>
+  <div class="grid2">
+    <div>
+      <div class="formula">PFU = 30 % = 12,8 % IR + 17,2 % PS</div>
+      <p><span class="t">PFU (Prélèvement Forfaitaire Unique)</span> = régime par défaut depuis 2018 pour dividendes, intérêts, PV mobilières.</p>
+      <p><strong>Option barème :</strong> possible si TMI ≤ 11 % → plus avantageux. Option globale annuelle irrévocable.</p>
+    </div>
+    <div class="info">
+      <p><strong>Dividendes avec option barème :</strong></p>
+      <ul>
+        <li>Abattement de 40 % sur dividendes</li>
+        <li>CSG déductible 6,8 % l'année suivante</li>
+        <li>Puis barème progressif</li>
+      </ul>
+      <p style="margin-top:4px"><span class="t">PS (Prélèvements Sociaux)</span> = 17,2 % (CSG + CRDS + prél. solidarité) = dus quoi qu'il arrive.</p>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="sub">Réductions vs Crédits d'impôt</div>
+  <div class="grid2">
+    <div class="warn">
+      <div class="title">⚠️ RÉDUCTION D'IMPÔT</div>
+      <p>Diminue l'impôt mais <strong>ne peut pas le rendre négatif</strong>. Si impôt = 0, la réduction est <strong>perdue</strong>.</p>
+      <p style="margin-top:4px"><em>Ex: dons associations, investissement Pinel, FIP/FCPI</em></p>
+    </div>
+    <div class="example">
+      <div class="title">✅ CRÉDIT D'IMPÔT</div>
+      <p>Diminue l'impôt ET si excédent : <strong>remboursé par le Trésor</strong>. Si impôt = 0, vous touchez quand même le crédit.</p>
+      <p style="margin-top:4px"><em>Ex: emploi à domicile 50%, garde d'enfants &lt;6 ans, MaPrimeRénov'</em></p>
+    </div>
+  </div>
+
+  <div class="sub" style="margin-top:10px">PAS — Prélèvement à la Source (depuis 2019)</div>
+  <p><span class="t">PAS</span> = l'IR est prélevé <strong>dans l'année</strong> où le revenu est perçu (avant : année N+1). Via retenue sur salaire (par l'employeur) ou acomptes mensuels/trimestriels (indépendants, RF). Régularisation chaque printemps (déclaration annuelle).</p>
+
+</div>
+
+<!-- ============================================================ -->
+<!-- FICHE 2 — IS FONDAMENTAUX -->
+<!-- ============================================================ -->
+<div class="section"><span class="section-num">FICHE 2</span> IMPÔT SUR LES SOCIÉTÉS (IS) — Fondamentaux</div>
+<div class="card">
+
+  <div class="sub">Définitions</div>
+  <p><span class="t">IS (Impôt sur les Sociétés)</span> = impôt sur les bénéfices des <strong>personnes morales</strong> (sociétés). Impôt <em>proportionnel</em> (pas de barème progressif).</p>
+  <p><span class="t">Opacité fiscale</span> = la société est un contribuable distinct de ses associés → double imposition potentielle (IS au niveau société + IR sur dividendes).</p>
+  <p><span class="t">Transparence fiscale</span> = à l'IR, les bénéfices remontent directement chez les associés (imposés chez eux même s'ils ne distribuent pas).</p>
+
+  <hr>
+
+  <div class="sub">Taux d'IS — les 4 taux</div>
+  <table>
+    <tr><th>Taux</th><th>Quand ?</th><th>Conditions</th></tr>
+    <tr><td><strong style="color:#1e3a5f">25 %</strong></td><td>Taux normal</td><td>Tous bénéfices, toutes entreprises</td></tr>
+    <tr><td><strong style="color:#15803d">15 %</strong></td><td>Taux réduit <span class="t">PME</span></td><td>Sur les 42 500 premiers € si CA &lt; 10 M€, capital libéré &amp; détenu 75% pers. physiques</td></tr>
+    <tr><td><strong>19 %</strong></td><td>PV LT immobilier</td><td>PV sur titres de SPI cotées détenues &gt; 2 ans</td></tr>
+    <tr><td><strong>10 %</strong></td><td>Régime brevets (Nexus)</td><td>Produits de cession/concession de brevets (art. 238 CGI)</td></tr>
+  </table>
+  <div class="warn"><div class="title">⚠️ Contribution sociale 3,3 %</div>Pour les sociétés dont l'IS &gt; 763 000 € (CA ≥ 7,63 M€). Assise sur l'IS – abattement 763 000 €. Non déductible.</div>
+
+  <hr>
+
+  <div class="sub">Qui est soumis à l'IS ?</div>
+  <table>
+    <tr><th>De plein droit (automatique)</th><th>Sur option</th><th>Exonérées</th></tr>
+    <tr>
+      <td>SA, SAS/SASU, SARL (sauf option IR), SCA, Sociétés d'exercice libéral (SEL)</td>
+      <td>SNC, SCS, SCI de location, EURL, EI au réel, SCP → peuvent opter pour l'IS</td>
+      <td>Associations sans activité lucrative, JEI, entreprises en ZFU, ZRR</td>
+    </tr>
+  </table>
+  <p style="margin-top:6px"><span class="t">JEI (Jeune Entreprise Innovante)</span> = entreprise créée depuis &lt;8 ans, PME, consacrant ≥15% charges à la R&amp;D.</p>
+
+  <hr>
+
+  <div class="method">
+    <div class="title">⚙️ MÉTHODE — Du Résultat Comptable au Résultat Fiscal IS</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><span class="step-label">Partir du résultat comptable</span> = Produits – Charges (selon règles PCG / comptabilité d'engagement).</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><span class="step-label">+ Réintégrations extra-comptables</span> = charges comptabilisées mais non déductibles fiscalement (ex: amendes, IS lui-même, charges somptuaires, amortissements excédentaires véhicules…).</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><span class="step-label">– Déductions extra-comptables</span> = produits comptabilisés mais non imposables (ex: dividendes régime mère-fille, PV LT sur titres de participation).</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><span class="step-label">= Résultat fiscal</span> → Appliquer les taux IS (15% sur les 42 500 premiers € pour PME, 25% au-delà).</div></div>
+    </div>
+    <div class="formula">Résultat fiscal = RC + Réintégrations – Déductions</div>
+  </div>
+
+  <div class="example">
+    <div class="title">📊 Exemple SARL Alpha (PME)</div>
+    <div class="calc">
+      <div class="calc-line">Résultat comptable <span class="calc-right">100 000 €</span></div>
+      <div class="calc-line add">Amende fiscale (non déductible) <span class="calc-right">2 000 €</span></div>
+      <div class="calc-line add">Amortissement excédentaire véhicule <span class="calc-right">3 500 €</span></div>
+      <div class="calc-line add">Frais de réception non justifiés <span class="calc-right">1 500 €</span></div>
+      <div class="calc-line add">QPFC dividendes mère-fille (5% × 20 000€) <span class="calc-right">1 000 €</span></div>
+      <div class="calc-line sub">Dividendes mère-fille (régime art. 145) <span class="calc-right">– 20 000 €</span></div>
+      <div class="calc-line sub">PV exonérée sur titres de particip. &gt; 2 ans <span class="calc-right">– 8 000 €</span></div>
+      <div class="calc-line eq">Résultat fiscal <span class="calc-right">80 000 €</span></div>
+    </div>
+    <p style="margin-top:6px"><strong>IS = </strong> 42 500 × 15% + 37 500 × 25% = 6 375 + 9 375 = <strong>15 750 €</strong></p>
+  </div>
+
+  <hr>
+
+  <div class="sub">Les 3 conditions pour qu'une charge soit déductible</div>
+  <div class="grid3">
+    <div class="info"><strong>1. Diminution actif net</strong><br>La charge doit réduire effectivement l'actif net (≠ acquisition d'immobilisation).</div>
+    <div class="info"><strong>2. Intérêt de l'exploitation</strong><br>Engagée dans l'intérêt social (pas d'acte anormal de gestion, pas somptuaire).</div>
+    <div class="info"><strong>3. Comptabilisée &amp; justifiée</strong><br>Régulièrement comptabilisée + pièce justificative + non expressément exclue par la loi.</div>
+  </div>
+
+  <hr>
+
+  <div class="sub">Charges jamais déductibles (à réintégrer)</div>
+  <ul>
+    <li><span class="t">IS lui-même</span> et contribution sociale 3,3 %</li>
+    <li>Amendes et pénalités fiscales/pénales</li>
+    <li>Dépenses somptuaires : yachts, chasse, pêche, résidences de plaisance</li>
+    <li>Rémunérations excessives du dirigeant (partie jugée excessive)</li>
+    <li>Cadeaux et frais de réception non justifiés</li>
+    <li>Intérêts comptes courants d'associés au-delà du taux légal</li>
+    <li>Amortissement véhicule de tourisme au-delà du plafond CO₂</li>
+  </ul>
+
+  <hr>
+
+  <div class="sub">Amortissements</div>
+  <table>
+    <tr><th>Mode</th><th>Méthode</th><th>Conditions</th></tr>
+    <tr><td><span class="t">Linéaire</span></td><td>Annuité = base × (100% ÷ durée). Constante chaque année.</td><td>Tous biens amortissables (droit commun)</td></tr>
+    <tr><td><span class="t">Dégressif</span></td><td>Annuité = VNC × (taux linéaire × coeff. 1,25/1,75/2,25)</td><td>Biens neufs ≥ 3 ans, biens d'équipement</td></tr>
+    <tr><td><span class="t">Exceptionnel</span></td><td>Mesures légales : logiciels sur 12 mois, véhicules élec. 24 mois</td><td>Mesures de faveur spécifiques</td></tr>
+  </table>
+  <p><span class="t">VNC (Valeur Nette Comptable)</span> = valeur d'origine – amortissements cumulés.</p>
+
+  <div class="warn"><div class="title">⚠️ Plafonds amortissement véhicules de tourisme (art. 39-4)</div>
+    &lt; 20 g CO₂/km : 30 000 € | 20-50 g : 20 300 € | 50-160 g : 18 300 € | &gt;160 g : 9 900 €
+    <br>Toute fraction au-delà du plafond est <strong>réintégrée extra-comptablement</strong>.
+  </div>
+
+  <hr>
+
+  <div class="sub">Provisions</div>
+  <p>Déductibles si : charge/perte <strong>précise</strong>, <strong>probable</strong>, <strong>survenue durant l'exercice</strong>, et comptabilisée.</p>
+  <p>Exclues : provisions pour pertes d'exploitation, pour hausse des prix, titres de participation IS.</p>
+  <p><strong>Reprise de provision :</strong> imposable quand la provision est annulée.</p>
+
+  <hr>
+
+  <div class="sub">Déficits IS — Report</div>
+  <div class="grid2">
+    <div class="info">
+      <strong>Report en AVANT (carry forward)</strong><br>
+      Durée : illimitée<br>
+      Plafond d'imputation : 1 M€ + 50% fraction bénéfice &gt; 1 M€
+      <div class="example" style="margin-top:8px">
+        <div class="title">Exemple</div>
+        Déficit 2024 = 3 M€, Bénéfice 2025 = 4 M€<br>
+        Imputable : 1 M€ + 50% × (4-1) = 2,5 M€<br>
+        Base imposable résiduelle : 4 – 2,5 = <strong>1,5 M€</strong>
+      </div>
+    </div>
+    <div class="info">
+      <strong>Report en ARRIÈRE (carry back)</strong><br>
+      1 exercice précédent uniquement<br>
+      Plafond : 1 M€<br>
+      → Génère une créance sur l'État, remboursable après 5 ans ou imputable sur IS futurs.
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="sub">Régime mère-fille (art. 145 CGI)</div>
+  <p>Évite la double imposition des dividendes au sein d'un groupe. <strong>Conditions :</strong></p>
+  <ul>
+    <li>Mère et fille soumises à l'IS au taux normal</li>
+    <li>Participation ≥ 5% du capital de la filiale</li>
+    <li>Titres détenus en pleine propriété, engagement 2 ans minimum</li>
+  </ul>
+  <p><strong>Effet :</strong> dividendes exonérés sauf <span class="t">QPFC (Quote-Part de Frais et Charges)</span> = 5% des dividendes réintégrée.</p>
+  <div class="example">
+    <div class="title">📊 Exemple</div>
+    Mère reçoit 120 € de dividendes. QPFC = 120 × 5% = 6 €. IS sur QPFC = 6 × 25% = <strong>1,50 €</strong> (au lieu de 30 € sans le régime). Économie = 95%.
+  </div>
+
+  <hr>
+
+  <div class="sub">Plus-values à l'IS</div>
+  <table>
+    <tr><th>Régime</th><th>Actif concerné</th><th>Taux</th></tr>
+    <tr><td><strong>Court terme (règle)</strong></td><td>Tout actif cédé (quelle que soit la durée)</td><td>Taux normal IS (25% ou 15%)</td></tr>
+    <tr><td><strong>Long terme — exonérée</strong></td><td>Titres de participation détenus &gt; 2 ans</td><td>0% (sauf QPFC 12% au taux normal)</td></tr>
+    <tr><td><strong>Long terme — 19%</strong></td><td>Titres de SPI cotées détenus &gt; 2 ans</td><td>19%</td></tr>
+    <tr><td><strong>Brevets (Nexus)</strong></td><td>Cession/concession de brevets (art. 238)</td><td>10%</td></tr>
+  </table>
+
+  <hr>
+
+  <div class="sub">IR vs IS — tableau de décision</div>
+  <table>
+    <tr><th>Critère</th><th>IR (transparence)</th><th>IS (opacité)</th></tr>
+    <tr><td>Taux</td><td class="td-mid">Barème 0–45%</td><td class="td-good">25% (ou 15% PME)</td></tr>
+    <tr><td>Pertes</td><td class="td-good">Imputation immédiate sur revenus perso</td><td class="td-mid">Reportées au niveau société</td></tr>
+    <tr><td>Bénéfices non distribués</td><td class="td-bad">Imposés chez l'associé même sans distribution</td><td class="td-good">Imposés 1 seule fois (IS société)</td></tr>
+    <tr><td>Dividendes</td><td>—</td><td class="td-bad">PFU 30% en plus (double imposition)</td></tr>
+    <tr><td>Rémunération dirigeant</td><td class="td-bad">Non déductible (c'est le bénéfice)</td><td class="td-good">Déductible du résultat imposable</td></tr>
+    <tr><td>Idéal pour…</td><td>Démarrage, petits bénéfices, pertes à imputer</td><td>Bénéfices réinvestis, croissance LT</td></tr>
+  </table>
+
+  <div class="sub">Territorialité IS</div>
+  <p><strong>IS :</strong> <span class="t">territorialité stricte</span> = seuls les bénéfices d'entreprises exploitées EN FRANCE sont imposables (art. 209 CGI).</p>
+  <p><strong>IR :</strong> <span class="t">mondialité</span> = le résident fiscal français est imposé sur tous ses revenus mondiaux.</p>
+
+</div>
+
+<!-- ============================================================ -->
+<!-- FICHE 3 — CHOIX DU STATUT JURIDIQUE -->
+<!-- ============================================================ -->
+<div class="section"><span class="section-num">FICHE 3</span> CHOIX DU STATUT JURIDIQUE — Méthode &amp; Comparatifs</div>
+<div class="card">
+
+  <div class="sub">Les 5 structures à maîtriser</div>
+  <table>
+    <tr><th>Structure</th><th>Associés</th><th>Capital min.</th><th>Dirigeant</th><th>Responsabilité</th><th>Fiscal défaut</th><th>Souplesse</th></tr>
+    <tr><td><span class="t">EI</span> (Entreprise Individuelle)</td><td>Solo (pas de société)</td><td>—</td><td>Entrepreneur</td><td>Patrimoine pro uniquement (loi 2022)</td><td>IR (BIC/BNC)</td><td>Max (aucun statut)</td></tr>
+    <tr><td><span class="t">EURL</span></td><td>1 seul</td><td>1 €</td><td>Gérant (pers. phys.)</td><td>Limitée aux apports</td><td>IR si pers. phys., IS si société</td><td>Faible</td></tr>
+    <tr><td><span class="t">SARL</span></td><td>2 à 100</td><td>1 €</td><td>Gérant(s) (pers. phys.)</td><td>Limitée aux apports</td><td><strong>IS</strong></td><td>Faible</td></tr>
+    <tr><td><span class="t">SASU</span></td><td>1 seul</td><td>1 €</td><td>Président</td><td>Limitée aux apports</td><td><strong>IS</strong></td><td>Forte</td></tr>
+    <tr><td><span class="t">SAS</span></td><td>≥ 1 (pas de max)</td><td>1 €</td><td>Président + organes libres</td><td>Limitée aux apports</td><td><strong>IS</strong></td><td>Maximale</td></tr>
+  </table>
+
+  <hr>
+
+  <div class="sub">Tableau fiscal par structure</div>
+  <table>
+    <tr><th>Structure</th><th>Régime fiscal par défaut</th><th>Option possible</th></tr>
+    <tr><td>EI</td><td>IR (BIC/BNC)</td><td>IS depuis 2022 — irrévocable</td></tr>
+    <tr><td>EURL (associé pers. phys.)</td><td>IR</td><td>IS sur option</td></tr>
+    <tr><td>SARL</td><td>IS</td><td>IR 5 ans max (SARL de famille : illimité)</td></tr>
+    <tr><td>SASU</td><td>IS</td><td>IR 5 ans max</td></tr>
+    <tr><td>SAS</td><td>IS</td><td>IR 5 ans max</td></tr>
+  </table>
+  <div class="warn"><div class="title">⚠️ Options IS irrévocables depuis 2022</div>Bien mesurer l'impact avant de choisir. Une fois l'option exercée pour l'IS, elle est définitive pour l'EI.</div>
+
+  <hr>
+
+  <div class="method">
+    <div class="title">⚙️ MÉTHODE — Choisir entre SASU et SARL (ou toute autre structure)</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><span class="step-label">Seul ou à plusieurs ?</span> Seul → EI, EURL, SASU. À plusieurs → SARL, SAS.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><span class="step-label">Quel niveau de CA prévu ?</span> Faible / démarrage → micro (EI). Significatif et croissant → société à l'IS.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><span class="step-label">Rémunération immédiate ou réinvestissement ?</span> Rémunération tout de suite → IR/micro. Capitalisation / réinvestissement → IS (évite l'imposition des bénéfices non distribués).</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><span class="step-label">Protection sociale souhaitée ?</span> Max (comme un cadre) → SASU/SAS (président = <span class="t">assimilé salarié</span>). Minimale / économie de charges → SARL gérant maj. ou EI (<span class="t">TNS</span>).</div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-content"><span class="step-label">Dividendes envisagés ?</span> SASU → dividendes soumis PFU 30% uniquement. SARL gérant maj. → piège des 10% : dividendes &gt; 10% capital soumis aux cotisations TNS ≈ 40% !</div></div>
+      <div class="step"><div class="step-num">6</div><div class="step-content"><span class="step-label">Levée de fonds / investisseurs ?</span> → SAS/SASU impérativement (BSPCE, BSA, pactes d'associés, liberté statutaire).</div></div>
+    </div>
+    <div class="warn" style="margin-top:10px"><div class="title">⚠️ Pas de structure parfaite ! Le "bon" choix dépend du contexte du fondateur.</div></div>
+  </div>
+
+  <div class="example">
+    <div class="title">📊 Exemple — Mme X veut créer une startup, hésite entre SASU et SARL</div>
+    <p><strong>Infos :</strong> seule fondatrice, CA prévu 150 000€/an, veut lever des fonds dans 2 ans, cherche bonne protection sociale.</p>
+    <p style="margin-top:6px"><strong>Analyse :</strong></p>
+    <ul>
+      <li>Seule → SASU ou EURL ✓</li>
+      <li>Levée de fonds → SASU impérativement (SARL inadaptée aux investisseurs)</li>
+      <li>Protection sociale max → SASU (présidente = assimilée salariée, régime général SS)</li>
+      <li>Dividendes : SASU ⇒ PFU 30% seulement (pas de piège des 10%)</li>
+      <li>CA important → IS (pas micro)</li>
+    </ul>
+    <p style="margin-top:6px"><strong>→ Conclusion : SASU à l'IS</strong></p>
+  </div>
+
+  <hr>
+
+  <div class="sub">TNS vs Assimilé salarié — Les 2 régimes sociaux</div>
+  <table>
+    <tr><th>Critère</th><th><span class="t">TNS</span> (Travailleur Non Salarié)</th><th><span class="t">Assimilé salarié</span></th></tr>
+    <tr><td>Caisse</td><td>SSI (Sécurité Sociale des Indépendants)</td><td>Régime général SS</td></tr>
+    <tr><td>Taux global</td><td class="td-good">≈ 40–45% de la rémunération nette</td><td class="td-bad">≈ 75–85% du salaire net</td></tr>
+    <tr><td>Couverture</td><td class="td-bad">Moindre (pas chômage, retraite moins bonne)</td><td class="td-good">Régime général (sauf chômage)</td></tr>
+    <tr><td>Cotisations sans revenu</td><td class="td-bad">≈ 1 200 €/an minimum</td><td class="td-good">Aucune si pas de rémunération</td></tr>
+    <tr><td>Calcul</td><td>Régularisation N+1</td><td>Au fil de l'eau (fiche de paie)</td></tr>
+  </table>
+
+  <div class="sub">Qui est TNS, qui est assimilé salarié ?</div>
+  <table>
+    <tr><th>Structure</th><th>Dirigeant</th><th>Régime social</th></tr>
+    <tr><td>EI</td><td>Entrepreneur</td><td class="td-mid"><strong>TNS</strong></td></tr>
+    <tr><td>EURL</td><td>Gérant = associé unique</td><td class="td-mid"><strong>TNS</strong></td></tr>
+    <tr><td>SARL</td><td>Gérant MAJORITAIRE (&gt;50%)</td><td class="td-mid"><strong>TNS</strong></td></tr>
+    <tr><td>SARL</td><td>Gérant MINORITAIRE / égalitaire</td><td class="td-good"><strong>Assimilé salarié</strong></td></tr>
+    <tr><td>SASU</td><td>Président</td><td class="td-good"><strong>Assimilé salarié</strong></td></tr>
+    <tr><td>SAS</td><td>Président / DG</td><td class="td-good"><strong>Assimilé salarié</strong></td></tr>
+  </table>
+  <div class="info"><strong>Gérance majoritaire :</strong> le seuil 50% inclut les parts détenues par conjoint, partenaire PACS et enfants mineurs (gérance majority "collective").</div>
+
+  <hr>
+
+  <div class="sub">Rémunération dirigeant IS — Levier fiscal</div>
+  <div class="formula">Résultat brut – Rémunération dirigeant = Base IS → IS → Bénéfice net distribuable en dividendes</div>
+  <ul>
+    <li><strong>Niveau société :</strong> rémunération déductible du résultat IS (si non excessive et contrepartie travail réel).</li>
+    <li><strong>Niveau dirigeant :</strong> imposée à l'IR en catégorie <span class="t">TS</span> (avec abatt. 10%) ou <span class="t">Art. 62 CGI</span> (gérants maj. SARL).</li>
+  </ul>
+
+  <hr>
+
+  <div class="sub">⚠️ Le piège des 10% dividendes TNS (SARL/EURL)</div>
+  <p>En SARL/EURL avec gérant majoritaire (TNS) : la fraction des dividendes <strong>&gt; 10%</strong> du capital social + primes d'émission + comptes courants d'associés est soumise aux <strong>cotisations TNS ≈ 40%</strong> (et non au PFU 30%).</p>
+  <div class="example">
+    <div class="title">📊 Exemple</div>
+    Capital social = 10 000 € → Seuil 10% = 1 000 €<br>
+    Dividendes distribués = 50 000 €<br>
+    Tranche PFU 30% : 1 000 € | Tranche cotisations TNS ≈40% : 49 000 €<br>
+    Cotisations TNS dues ≈ <strong>19 600 €</strong> au lieu de 14 700 € (si PFU)
+  </div>
+  <div class="warn"><div class="title">⚠️ Ce piège N'EXISTE PAS pour SASU/SAS</div>En SASU/SAS : dividendes soumis au PFU 30% quelle que soit la proportion. Pas de cotisations TNS sur dividendes. → C'est un avantage clé de la SASU.</div>
+
+  <hr>
+
+  <div class="sub">Régime micro — Versement libératoire IR</div>
+  <p>Option de payer l'IR <em>en même temps que les cotisations sociales</em>. Conditions : être micro-entrepreneur + RFR N-2 ≤ 28 797 € par part.</p>
+  <table>
+    <tr><th>Activité</th><th>Taux</th></tr>
+    <tr><td>Ventes / hébergement</td><td><strong>1,0%</strong> du CA</td></tr>
+    <tr><td>Services BIC</td><td><strong>1,7%</strong> du CA</td></tr>
+    <tr><td>Libéral BNC</td><td><strong>2,2%</strong> du CA</td></tr>
+  </table>
+  <p>Avantageux si <span class="t">TMI</span> ≥ 11%. Pénalisant si foyer non imposable (taux 0%).</p>
+
+  <hr>
+
+  <div class="sub">Matrice de décision rapide</div>
+  <table>
+    <tr><th>Situation</th><th>Structure conseillée</th><th>Raison clé</th></tr>
+    <tr><td>Tester une idée, petit CA</td><td class="td-good">EI micro / SAS</td><td>Simplicité + micro-social</td></tr>
+    <tr><td>Activité libérale durable, CA &gt; seuils</td><td class="td-good">EURL ou SARL</td><td>Réel + protection + réserves</td></tr>
+    <tr><td>Projet familial, immobilier locatif</td><td class="td-good">SARL de famille (IR)</td><td>Transparence + abattements immo</td></tr>
+    <tr><td>Start-up, levée de fonds</td><td class="td-good">SAS / SASU</td><td>BSPCE, BSA, liberté statutaire</td></tr>
+    <tr><td>Dirigeant veut protection sociale max</td><td class="td-good">SASU (président AS)</td><td>Régime général SS</td></tr>
+    <tr><td>Optimiser charges sur dividendes</td><td class="td-good">SASU à l'IS</td><td>Dividendes non soumis aux cotisations</td></tr>
+  </table>
+
+  <hr>
+
+  <div class="sub">Cas pratique — Comparaison 3 structures (résultat 80 000 €, dirigeant veut tout récupérer)</div>
+  <div class="grid3">
+    <div class="example">
+      <div class="title">EI (IR)</div>
+      <div class="calc">
+        <div class="calc-line">Base imposable IR <span class="calc-right">80 000 €</span></div>
+        <div class="calc-line">IR (TMI ≈ 30%) <span class="calc-right">≈ 14 400 €</span></div>
+        <div class="calc-line">Cotisations TNS ≈40% <span class="calc-right">≈ 32 000 €</span></div>
+        <div class="calc-line eq">Reste net <span class="calc-right"><strong>≈ 33 600 €</strong></span></div>
+      </div>
+    </div>
+    <div class="example">
+      <div class="title">SARL IS (gérant maj.)</div>
+      <div class="calc">
+        <div class="calc-line">Rémunération versée <span class="calc-right">50 000 €</span></div>
+        <div class="calc-line">IS sur 30 000 € (15%) <span class="calc-right">4 500 €</span></div>
+        <div class="calc-line">IR sur 50 000 € <span class="calc-right">≈ 6 500 €</span></div>
+        <div class="calc-line">Cotisations TNS <span class="calc-right">≈ 20 000 €</span></div>
+        <div class="calc-line eq">Reste net <span class="calc-right"><strong>≈ 41 800 €</strong></span></div>
+      </div>
+    </div>
+    <div class="example">
+      <div class="title">SASU IS (président AS)</div>
+      <div class="calc">
+        <div class="calc-line">Rémunération versée <span class="calc-right">40 000 €</span></div>
+        <div class="calc-line">IS sur 40 000 € (15%) <span class="calc-right">6 000 €</span></div>
+        <div class="calc-line">Cotisations AS ≈80% <span class="calc-right">≈ 32 000 €</span></div>
+        <div class="calc-line">Dividendes après IS + PFU <span class="calc-right">≈ 23 800 €</span></div>
+        <div class="calc-line eq">Reste net <span class="calc-right"><strong>≈ 45 800 €</strong></span></div>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:11px;margin-top:4px"><em>Chiffres indicatifs. L'arbitrage dépend du TMI, du niveau de rémunération et du besoin de protection sociale.</em></p>
+
+</div>
+
+<!-- ============================================================ -->
+<!-- FICHE 4 — RÉSULTAT IMPOSABLE (SÉANCE 3) -->
+<!-- ============================================================ -->
+<div class="section"><span class="section-num">FICHE 4</span> RÉSULTAT IMPOSABLE — BIC · IS · Immobilier</div>
+<div class="card">
+
+  <div class="method">
+    <div class="title">⚙️ MÉTHODE — Passage Résultat Comptable → Résultat Fiscal (tableau 2058-A)</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><span class="step-label">Résultat comptable</span> = Produits – Charges selon PCG</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content">
+        <span class="step-label">+ RÉINTÉGRATIONS (charges non déductibles)</span>
+        <ul style="margin-top:4px">
+          <li>IS lui-même et contribution sociale 3,3%</li>
+          <li>Amendes et pénalités fiscales/pénales</li>
+          <li>Charges somptuaires (yachts, chasse, pêche, résidences de plaisance)</li>
+          <li>Amortissements excédentaires de véhicules (plafonds CO₂)</li>
+          <li>Quote-part frais et charges (<span class="t">QPFC</span>) : 5% sur dividendes mère-fille, 12% sur PV LT de participations</li>
+          <li>Intérêts comptes courants d'associés dépassant le taux légal</li>
+          <li>Provisions non déductibles (pertes d'exploitation, hausse des prix, titres de participation)</li>
+          <li>Frais de réception non justifiés, cadeaux non justifiés</li>
+        </ul>
+      </div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content">
+        <span class="step-label">– DÉDUCTIONS (produits non imposables ou abattements)</span>
+        <ul style="margin-top:4px">
+          <li>Dividendes du régime mère-fille (sauf QPFC 5%)</li>
+          <li>PV exonérées sur titres de participation &gt; 2 ans</li>
+          <li>Produits de propriété industrielle (régime Nexus art. 238)</li>
+          <li>Reprise de provisions non déduites antérieurement</li>
+          <li>Suramortissements exceptionnels légaux</li>
+        </ul>
+      </div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><span class="step-label">= Résultat fiscal</span> → Calculer l'IS : 42 500 € × 15% + solde × 25% (si PME)</div></div>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="sub">Récapitulatif réintégrations/déductions les plus courantes</div>
+  <div class="grid2">
+    <div class="warn">
+      <div class="title">+ RÉINTÉGRATIONS (augmentent le résultat fiscal)</div>
+      <ul>
+        <li>IS de l'exercice</li>
+        <li>Amendes, pénalités</li>
+        <li>Dépenses somptuaires</li>
+        <li>Amort. excédentaire véhicule</li>
+        <li>QPFC 5% dividendes mère-fille</li>
+        <li>QPFC 12% PV LT participations</li>
+        <li>Intérêts CCA excédentaires</li>
+        <li>Provisions non déductibles</li>
+        <li>Rémunérations excessives</li>
+      </ul>
+    </div>
+    <div class="example">
+      <div class="title">– DÉDUCTIONS (diminuent le résultat fiscal)</div>
+      <ul>
+        <li>Dividendes mère-fille (net QPFC)</li>
+        <li>PV exonérées titres particip. &gt;2 ans</li>
+        <li>Produits brevets (régime Nexus)</li>
+        <li>Reprises de provisions non déduites</li>
+        <li>Suramortissements légaux</li>
+        <li>Abandons de créances commerciaux</li>
+        <li>Crédits d'impôt étrangers</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="sub">Immobilier — Revenus Fonciers (IR)</div>
+  <div class="grid2">
+    <div class="info">
+      <strong>Micro-foncier</strong> <span class="tag">≤ 15 000 €/an</span><br>
+      Abattement forfaitaire <strong>30%</strong><br>
+      Revenu imposable = loyers bruts × 70%<br>
+      <em>Exclut : meublé (BIC), régimes Pinel/Robien/histor.</em>
+    </div>
+    <div class="info">
+      <strong>Régime réel</strong> <span class="tag">&gt; 15 000 € ou option (engagement 3 ans)</span><br>
+      Revenu net = loyers – charges déductibles :<br>
+      réparations/entretien, intérêts emprunt, taxes foncières, assurances, frais de gestion, travaux d'amélioration habitation
+    </div>
+  </div>
+
+  <div class="warn" style="margin-top:8px"><div class="title">⚠️ Déficit foncier</div>
+    Plafond d'imputation sur le <strong>revenu global</strong> : <strong>10 700 €/an</strong>.<br>
+    Excédent → reportable 10 ans sur revenus fonciers seulement.<br>
+    Intérêts d'emprunt → non imputables sur revenu global (seulement sur revenus fonciers).
+    Condition : rester locataire 3 ans après imputation.
+  </div>
+
+  <hr>
+
+  <div class="sub">Immobilier : IR (foncier) vs IS (SCI à l'IS)</div>
+  <table>
+    <tr><th>Critère</th><th>IR — Revenus fonciers</th><th>IS — SCI/SAS à l'IS</th></tr>
+    <tr><td>Imposition loyers</td><td class="td-bad">TMI + 17,2% PS</td><td class="td-good">25% (ou 15%) — sans PS</td></tr>
+    <tr><td>Amortissement immeuble</td><td class="td-bad">Impossible</td><td class="td-good">Déductible chaque année</td></tr>
+    <tr><td>Charges déductibles</td><td class="td-mid">Liste limitative (art. 31)</td><td class="td-good">Toutes charges (intérêt social)</td></tr>
+    <tr><td>Plus-value de cession</td><td class="td-good">PV particuliers + abattements durée détention</td><td class="td-bad">PV pro à l'IS taux normal (sans abattements)</td></tr>
+    <tr><td>Déficit</td><td>10 700 €/an sur revenu global</td><td>Imputable sur résultat société</td></tr>
+    <tr><td>Distribution aux associés</td><td>—</td><td class="td-bad">Dividende + PFU 30% (double imposition)</td></tr>
+  </table>
+  <div class="info"><strong>Règle de décision :</strong> Rentabilité locative courante + TMI élevé → IS souvent intéressant. Plus-value de cession envisagée → IR (abattements durée détention) souvent plus favorable.</div>
+
+</div>
+
+<!-- ============================================================ -->
+<!-- FICHE 5 — TVA -->
+<!-- ============================================================ -->
+<div class="section"><span class="section-num">FICHE 5</span> TVA — Taxe sur la Valeur Ajoutée</div>
+<div class="card">
+
+  <div class="sub">Le mécanisme fondamental</div>
+  <div class="formula">TVA à payer = TVA collectée (sur ventes) – TVA déductible (sur achats)</div>
+  <p><span class="t">TVA</span> = impôt indirect sur la consommation. <strong>Neutre</strong> pour l'entreprise assujettie (elle collecte et reverse, mais récupère celle qu'elle a payée). Le <strong>consommateur final</strong> supporte la taxe.</p>
+
+  <div class="example">
+    <div class="title">📊 Illustration du mécanisme</div>
+    <table>
+      <tr><th>Acteur</th><th>Prix HT</th><th>TVA collectée</th><th>TVA déductible</th><th>TVA reversée</th></tr>
+      <tr><td>Producteur</td><td>100 €</td><td>+20 €</td><td>0</td><td class="td-bad">20 €</td></tr>
+      <tr><td>Grossiste</td><td>200 €</td><td>+40 €</td><td>–20 €</td><td class="td-bad">20 €</td></tr>
+      <tr><td>Détaillant</td><td>350 €</td><td>+70 €</td><td>–40 €</td><td class="td-bad">30 €</td></tr>
+      <tr><td><strong>Consommateur</strong></td><td colspan="4"><strong>Paie 420 € TTC → supporte 70 € de TVA</strong></td></tr>
+    </table>
+  </div>
+
+  <hr>
+
+  <div class="method">
+    <div class="title">⚙️ MÉTHODE — Qualifier une opération TVA</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-content">
+        <span class="step-label">L'opération est-elle dans le champ de la TVA ?</span> — 3 conditions cumulatives (art. 256 CGI) :
+        <ul>
+          <li>Livraison de biens OU prestation de services</li>
+          <li>À titre onéreux (contrepartie réelle)</li>
+          <li>Par un assujetti agissant en tant que tel</li>
+        </ul>
+        Si non → <span class="tag tag-r">HORS CHAMP</span> (pas de TVA, pas de droit à déduction)
+      </div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content">
+        <span class="step-label">Si dans le champ : l'opération est-elle exonérée ?</span>
+        <ul>
+          <li>Exonérations légales (santé, enseignement, banque-assurance, locations nues…) → <span class="tag tag-y">EXONÉRÉE</span> (pas de TVA facturée, pas de déduction — sauf exports/livraisons intra-UE)</li>
+          <li>Sinon → <span class="tag tag-g">IMPOSABLE</span></li>
+        </ul>
+      </div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content">
+        <span class="step-label">Déterminer le lieu d'imposition</span> (qui doit la TVA ?)
+        <ul>
+          <li>Livraisons de biens → lieu de départ/arrivée du bien</li>
+          <li>Prestations B2B → pays du PRENEUR (autoliquidation)</li>
+          <li>Prestations B2C → pays du PRESTATAIRE (sauf services élec: pays preneur via OSS)</li>
+        </ul>
+      </div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content">
+        <span class="step-label">Identifier le fait générateur et l'exigibilité</span>
+        <ul>
+          <li>Livraison de biens → FG = exigibilité = livraison</li>
+          <li>Prestations de services → FG = achèvement | exigibilité = <strong>encaissement</strong> (sauf option débits)</li>
+        </ul>
+      </div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-content">
+        <span class="step-label">Calculer l'assiette et appliquer le taux</span>
+        <p>Assiette = prix HT + frais accessoires + taxes liées. Exclure : remises, escomptes, débours, TVA elle-même.</p>
+      </div></div>
+      <div class="step"><div class="step-num">6</div><div class="step-content">
+        <span class="step-label">Vérifier la TVA déductible</span> (3 conditions cumulatives) + appliquer coefficient de déduction si nécessaire.
+      </div></div>
+      <div class="step"><div class="step-num">7</div><div class="step-content">
+        <span class="step-label">TVA à payer = TVA collectée – TVA déductible</span>. Si &lt; 0 → crédit de TVA (report ou remboursement).
+      </div></div>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="sub">Hors champ vs Exonération — Distinction CLÉE</div>
+  <div class="grid2">
+    <div class="warn">
+      <div class="title">HORS CHAMP</div>
+      <p>Au moins une des 3 conditions manque (ex: particulier qui vend son véhicule, indemnités, dividendes).</p>
+      <p>→ Pas de TVA facturée</p>
+      <p>→ <strong>Pas de droit à déduction</strong></p>
+      <p>→ Pas de déclaration TVA</p>
+    </div>
+    <div class="info">
+      <div style="font-weight:700;color:#1e40af;margin-bottom:4px">EXONÉRATION</div>
+      <p>Dans le champ, mais la loi exonère (santé, enseignement, banque, locations nues).</p>
+      <p>→ Pas de TVA facturée</p>
+      <p>→ <strong>Pas de droit à déduction</strong> (règle générale)</p>
+      <p>→ <em>Exception : exports et livraisons intra-UE B2B → exonérées AVEC droit à déduction</em></p>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="sub">Les 4 taux de TVA (France métropolitaine)</div>
+  <table>
+    <tr><th>Taux</th><th>Nom</th><th>Principaux cas</th></tr>
+    <tr><td class="td-bad"><strong>20 %</strong></td><td>Taux normal</td><td>Tout ce qui n'est pas soumis à un autre taux (règle par défaut)</td></tr>
+    <tr><td class="td-mid"><strong>10 %</strong></td><td>Taux intermédiaire</td><td>Restauration, transports, hébergement hôtelier, travaux de rénovation de logements</td></tr>
+    <tr><td class="td-mid"><strong>5,5 %</strong></td><td>Taux réduit</td><td>Produits alimentaires (sauf luxe), livres, abonnement gaz/élec., équipements personnes handicapées</td></tr>
+    <tr><td class="td-good"><strong>2,1 %</strong></td><td>Taux particulier</td><td>Médicaments remboursables, presse, spectacles vivants (140 premières représentations)</td></tr>
+  </table>
+
+  <hr>
+
+  <div class="sub">Fait générateur vs Exigibilité</div>
+  <p><span class="t">Fait générateur (FG)</span> = événement qui rend l'opération taxable (réalisation matérielle).</p>
+  <p><span class="t">Exigibilité</span> = droit du Trésor d'obtenir le paiement de la TVA. Détermine la période de déclaration ET la date du droit à déduction chez le client.</p>
+  <table>
+    <tr><th>Opération</th><th>Fait générateur</th><th>Exigibilité</th></tr>
+    <tr><td>Livraison de biens</td><td>Livraison (transfert)</td><td class="td-good">= Livraison (identique)</td></tr>
+    <tr><td>Prestation de services</td><td>Achèvement</td><td class="td-bad">Encaissement du prix !</td></tr>
+    <tr><td>Prestation + option débits</td><td>Achèvement</td><td class="td-mid">Inscription au débit / facture</td></tr>
+    <tr><td>Importation</td><td>Dédouanement</td><td>Dédouanement</td></tr>
+    <tr><td>Acquisition intra-UE</td><td>Livraison du bien</td><td>15 du mois suivant (ou facture si avant)</td></tr>
+    <tr><td>Travaux immobiliers</td><td>Achèvement/réception</td><td>Encaissement (ou débits sur option)</td></tr>
+  </table>
+  <div class="info"><strong>Option pour les débits :</strong> le prestataire peut opter pour que la TVA soit exigible à la facture (et non à l'encaissement). Mention obligatoire sur facture : "TVA acquittée d'après les débits". Avantage : client peut déduire plus tôt. Inconvénient : avance de trésorerie si délais de paiement longs.</div>
+
+  <hr>
+
+  <div class="sub">TVA déductible — 3 conditions cumulatives</div>
+  <div class="grid3">
+    <div class="info"><strong>1. Affectation (fond)</strong><br>Bien/service utilisé pour des opérations imposables ouvrant droit à déduction.</div>
+    <div class="info"><strong>2. Facturation (forme)</strong><br>TVA figurant sur une facture régulière avec toutes les mentions obligatoires.</div>
+    <div class="info"><strong>3. Délai</strong><br>Droit à déduction né lors de l'exigibilité chez le fournisseur. Jusqu'au 31/12 de la 2e année suivante.</div>
+  </div>
+
+  <div class="sub" style="margin-top:10px">Principales exclusions du droit à déduction</div>
+  <table>
+    <tr><th>Dépense</th><th>TVA déductible ?</th><th>Exception</th></tr>
+    <tr><td>Logement du dirigeant / personnel</td><td class="td-bad">NON</td><td>Logement gratuit gardiennage/sécurité : OUI</td></tr>
+    <tr><td>Véhicule de tourisme (achat, location, entretien)</td><td class="td-bad">NON</td><td>Véhicules utilitaires : OUI</td></tr>
+    <tr><td>Carburant</td><td class="td-mid">Gazole/Essence : 80%</td><td>Depuis 2022 : 80% pour essence aussi</td></tr>
+    <tr><td>Cadeaux &gt; 73 € TTC / bénéficiaire / an</td><td class="td-bad">NON</td><td>Échantillons, cadeaux &lt; 73 € : OUI</td></tr>
+    <tr><td>Frais de réception professionnels</td><td class="td-good">OUI</td><td>Si lien direct avec l'activité</td></tr>
+    <tr><td>Transports collectifs du personnel</td><td class="td-good">OUI</td><td>—</td></tr>
+  </table>
+
+  <hr>
+
+  <div class="sub">Coefficient de déduction</div>
+  <div class="formula">CD = Coeff. d'assujettissement × Coeff. de taxation × Coeff. d'admission</div>
+  <p><span class="t">Coeff. d'assujettissement</span> = proportion d'utilisation pour activité dans le champ TVA (1 si 100% éco, 0 si hors champ).</p>
+  <p><span class="t">Coeff. de taxation</span> = proportion d'utilisation pour opérations ouvrant droit à déduction (1 si toutes taxables, 0 si toutes exonérées sans droit).</p>
+  <p><span class="t">Coeff. d'admission</span> = fixé par la loi (0 pour logement, véhicules de tourisme, cadeaux &gt;73€).</p>
+  <div class="example">
+    <div class="title">📊 Exemple</div>
+    Bien utilisé à 80% pour activité taxable, 20% exonéré, pas d'exclusion légale :<br>
+    CD = 1 × 0,80 × 1 = 0,80 → TVA déductible = TVA payée × 80%
+  </div>
+
+  <hr>
+
+  <div class="sub">Territorialité TVA</div>
+  <table>
+    <tr><th>Opération</th><th>Règle</th><th>TVA due où ?</th></tr>
+    <tr><td>Vente France → France</td><td>Lieu départ/arrivée bien</td><td>TVA française</td></tr>
+    <tr><td>Vente France → UE <span class="tag">B2B</span></td><td>Livraison intra-UE</td><td><strong>Exonérée</strong> (acquéreur autoliquide dans son pays)</td></tr>
+    <tr><td>Vente France → UE <span class="tag">B2C</span></td><td>OSS au-delà de 10 000 €/an</td><td>TVA du pays de destination</td></tr>
+    <tr><td>Export hors UE</td><td>Exonéré</td><td>Exonéré + droit à déduction maintenu</td></tr>
+    <tr><td>Import hors UE</td><td>Autoliquidation CA3 (depuis 2022)</td><td>TVA française (neutre trésorerie)</td></tr>
+    <tr><td>Prestation services <span class="tag">B2B</span></td><td>Pays du PRENEUR</td><td>Prestataire facture HT, preneur autoliquide</td></tr>
+    <tr><td>Prestation services <span class="tag">B2C</span></td><td>Pays du PRESTATAIRE</td><td>TVA du prestataire (exception services élec → OSS)</td></tr>
+  </table>
+
+  <div class="sub" style="margin-top:10px">Livraisons Intra-UE B2B — Conditions exonération</div>
+  <ul>
+    <li>Vendeur et acquéreur identifiés à la TVA (n° intracom valide)</li>
+    <li>Transport effectif hors de France vers autre État membre (preuves : CMR, bons de livraison)</li>
+    <li>Mention obligatoire facture : <em>"Exonération de TVA — article 262 ter, I du CGI"</em></li>
+    <li>Déclaration mensuelle EMEBI (ex-DEB)</li>
+  </ul>
+
+  <hr>
+
+  <div class="sub">Les 3 régimes d'imposition TVA</div>
+  <table>
+    <tr><th>Régime</th><th>Seuils CA HT</th><th>Déclaration</th><th>Droit à déduction</th></tr>
+    <tr>
+      <td><span class="t">Franchise en base</span> (art. 293 B CGI)</td>
+      <td>Ventes : &lt; 91 900 € (seuil majoré 101 000 €)<br>Services : &lt; 36 800 € (majoré 39 100 €)</td>
+      <td>Aucune<br>Mention : "TVA non applicable, art. 293 B CGI"</td>
+      <td class="td-bad">NON</td>
+    </tr>
+    <tr>
+      <td><span class="t">RSI (Régime Simplifié d'Imposition)</span><br>CA12</td>
+      <td>Ventes : 91 900 → 840 000 €<br>Services : 36 800 → 254 000 €<br>Et TVA &lt; 15 000 €/an</td>
+      <td>Annuelle (CA12)<br>+ 2 acomptes : 55% en juillet, 40% en décembre</td>
+      <td class="td-good">OUI</td>
+    </tr>
+    <tr>
+      <td><span class="t">RN (Régime Normal/Réel)</span><br>CA3</td>
+      <td>Au-delà des seuils RSI<br>Ou sur option</td>
+      <td>Mensuelle CA3 (ou trimestrielle si TVA &lt; 4 000 €/an)</td>
+      <td class="td-good">OUI</td>
+    </tr>
+  </table>
+
+  <div class="example">
+    <div class="title">📊 Cas pratique — Calcul TVA à payer (SARL Beta, régime réel normal, mars)</div>
+    <div class="calc">
+      <div class="calc-line"><strong>TVA COLLECTÉE</strong></div>
+      <div class="calc-line">Ventes marchandises 50 000 € × 20% <span class="calc-right">10 000 €</span></div>
+      <div class="calc-line">Prestations restauration 8 000 € × 10% <span class="calc-right">800 €</span></div>
+      <div class="calc-line eq">Total TVA collectée <span class="calc-right">10 800 €</span></div>
+      <div class="calc-line"><strong>TVA DÉDUCTIBLE</strong></div>
+      <div class="calc-line">Achats marchandises 30 000 € × 20% <span class="calc-right">6 000 €</span></div>
+      <div class="calc-line">Frais généraux 2 000 € × 20% <span class="calc-right">400 €</span></div>
+      <div class="calc-line eq">Total TVA déductible <span class="calc-right">6 400 €</span></div>
+      <div class="calc-line eq"><strong>TVA À PAYER</strong> (10 800 – 6 400) <span class="calc-right"><strong>4 400 €</strong></span></div>
+    </div>
+  </div>
+
+  <div class="sub" style="margin-top:10px">Crédit de TVA</div>
+  <p>Si TVA déductible &gt; TVA collectée → <span class="t">crédit de TVA</span>. Deux options :</p>
+  <div class="grid2">
+    <div class="info"><strong>Report</strong> : imputation sur déclarations suivantes. Simple, sans formalisme, illimité.</div>
+    <div class="info"><strong>Remboursement</strong> : formulaire 3519. Seuil annuel 150 €, mensuel 760 €. Délai 4-6 mois.</div>
+  </div>
+
+  <div class="sub" style="margin-top:10px">Obligations comptables et facturation</div>
+  <ul>
+    <li>Conservation des pièces : <strong>10 ans</strong></li>
+    <li>Mentions obligatoires sur facture : identité, n° TVA, date, montant HT, taux, TVA</li>
+    <li>Facturation électronique obligatoire B2B à partir de <strong>2026</strong></li>
+    <li>Délai de reprise fiscal : <strong>3 ans</strong> (art. L.176 LPF)</li>
+    <li>Intérêts de retard : <strong>0,20%/mois</strong> + majorations 5/10/40/80%</li>
+  </ul>
+
+</div>
+
+<!-- ============================================================ -->
+<!-- FICHE 6 — RÉCAP MÉTHODES CAS PRATIQUES -->
+<!-- ============================================================ -->
+<div class="section"><span class="section-num">FICHE 6</span> RÉCAP MÉTHODES — Tous les types de cas pratiques</div>
+<div class="card">
+
+  <div class="method">
+    <div class="title">CAS TYPE 1 — Calcul IR d'un particulier</div>
+    <ol style="padding-left:18px;line-height:2">
+      <li>Ranger chaque revenu dans sa catégorie (TS/BIC/BNC/RF/RCM/PV…)</li>
+      <li>Calculer le revenu net de chaque catégorie (abattements spécifiques)</li>
+      <li>Additionner → RBG, puis soustraire charges déductibles → RNI</li>
+      <li>Diviser par le nombre de parts → quotient familial</li>
+      <li>Appliquer le barème progressif par tranches sur le quotient → impôt pour 1 part</li>
+      <li>Multiplier par nb parts → plafond QF → décote → réductions/crédits → <strong>IR net</strong></li>
+    </ol>
+  </div>
+
+  <div class="method" style="margin-top:10px">
+    <div class="title">CAS TYPE 2 — Choisir la structure juridique</div>
+    <ol style="padding-left:18px;line-height:2">
+      <li>Seul ou à plusieurs ? → Unipersonnel vs pluripersonnel</li>
+      <li>Quel CA attendu ? → Micro ou réel/société</li>
+      <li>Réinvestissement ou rémunération immédiate ? → IS ou IR</li>
+      <li>Quelle protection sociale ? → TNS (SARL maj./EI) ou assimilé salarié (SASU/SAS)</li>
+      <li>Dividendes prévus ? → Piège 10% en SARL ? → SASU avantageuse</li>
+      <li>Levée de fonds ? → SAS/SASU uniquement</li>
+      <li>Conclure en chiffrant si possible : comparer coût fiscal+social total</li>
+    </ol>
+  </div>
+
+  <div class="method" style="margin-top:10px">
+    <div class="title">CAS TYPE 3 — Résultat fiscal IS (passage résultat comptable)</div>
+    <ol style="padding-left:18px;line-height:2">
+      <li>Partir du résultat comptable</li>
+      <li>Identifier chaque charge non déductible → + réintégration</li>
+      <li>Identifier chaque produit non imposable → – déduction</li>
+      <li>Obtenir le résultat fiscal</li>
+      <li>Appliquer le taux IS : 42 500 × 15% + excédent × 25% (si PME)</li>
+      <li>Vérifier si déficit reportable (carry forward)</li>
+    </ol>
+  </div>
+
+  <div class="method" style="margin-top:10px">
+    <div class="title">CAS TYPE 4 — TVA à payer (régime réel)</div>
+    <ol style="padding-left:18px;line-height:2">
+      <li>Calculer TVA collectée sur chaque vente (HT × taux)</li>
+      <li>Identifier les achats : vérifier le droit à déduction (3 conditions)</li>
+      <li>Vérifier les exclusions (véhicules tourisme, logements, cadeaux &gt;73€…)</li>
+      <li>Appliquer coefficient de déduction si activité mixte</li>
+      <li>TVA à payer = TVA collectée – TVA déductible</li>
+      <li>Si crédit : choisir report ou demande de remboursement</li>
+    </ol>
+  </div>
+
+  <div class="method" style="margin-top:10px">
+    <div class="title">CAS TYPE 5 — Arbitrage IR/IS immobilier</div>
+    <ol style="padding-left:18px;line-height:2">
+      <li>Identifier l'opération : location nue (foncier) ou meublée (BIC)</li>
+      <li>Revenus &lt; 15 000€ ? → micro-foncier (30%) ou réel (charges déductibles)</li>
+      <li>Déficit foncier ? → imputable 10 700 €/an sur revenu global (sauf intérêts)</li>
+      <li>Comparer TMI du foyer + 17,2% PS (IR) vs 25% IS + PFU 30% dividendes</li>
+      <li>Cession prévue ? → abattements IR durée détention (favorable) vs PV pro IS (taux normal sans abattement)</li>
+    </ol>
+  </div>
+
+  <hr>
+
+  <div class="sub">Glossaire des acronymes essentiels</div>
+  <div class="grid2">
+    <ul>
+      <li><span class="t">IR</span> = Impôt sur le Revenu (personnes physiques)</li>
+      <li><span class="t">IS</span> = Impôt sur les Sociétés</li>
+      <li><span class="t">RBG</span> = Revenu Brut Global</li>
+      <li><span class="t">RNI</span> = Revenu Net Imposable</li>
+      <li><span class="t">TMI</span> = Taux Marginal d'Imposition</li>
+      <li><span class="t">QF</span> = Quotient Familial</li>
+      <li><span class="t">PFU</span> = Prélèvement Forfaitaire Unique (flat tax 30%)</li>
+      <li><span class="t">PS</span> = Prélèvements Sociaux (17,2%)</li>
+      <li><span class="t">CSG</span> = Contribution Sociale Généralisée (9,2%)</li>
+      <li><span class="t">CRDS</span> = Contribution Remboursement Dette Sociale (0,5%)</li>
+      <li><span class="t">PAS</span> = Prélèvement à la Source</li>
+      <li><span class="t">BIC</span> = Bénéfices Industriels et Commerciaux</li>
+      <li><span class="t">BNC</span> = Bénéfices Non Commerciaux</li>
+    </ul>
+    <ul>
+      <li><span class="t">BA</span> = Bénéfices Agricoles</li>
+      <li><span class="t">TS</span> = Traitements et Salaires</li>
+      <li><span class="t">RF</span> = Revenus Fonciers</li>
+      <li><span class="t">RCM</span> = Revenus de Capitaux Mobiliers</li>
+      <li><span class="t">PV</span> = Plus-Value</li>
+      <li><span class="t">EI</span> = Entreprise Individuelle</li>
+      <li><span class="t">SARL</span> = Société à Responsabilité Limitée</li>
+      <li><span class="t">SAS/SASU</span> = Société par Actions Simplifiée (Unipersonnelle)</li>
+      <li><span class="t">EURL</span> = Entreprise Unipersonnelle à Responsabilité Limitée</li>
+      <li><span class="t">TNS</span> = Travailleur Non Salarié</li>
+      <li><span class="t">SSI</span> = Sécurité Sociale des Indépendants</li>
+      <li><span class="t">QPFC</span> = Quote-Part de Frais et Charges</li>
+      <li><span class="t">VNC</span> = Valeur Nette Comptable</li>
+      <li><span class="t">CGI</span> = Code Général des Impôts</li>
+      <li><span class="t">TVA</span> = Taxe sur la Valeur Ajoutée</li>
+      <li><span class="t">FG</span> = Fait Générateur</li>
+      <li><span class="t">OSS</span> = One Stop Shop (guichet unique TVA UE)</li>
+      <li><span class="t">PME</span> = Petite et Moyenne Entreprise (CA &lt; 10 M€)</li>
+      <li><span class="t">CCA</span> = Compte Courant d'Associé</li>
+    </ul>
+  </div>
+
+</div>
+
+<div style="text-align:center;padding:16px;color:#64748b;font-size:11px;margin-top:20px">
+  Fiches générées à partir de vos cours — Fiscalité Master · 4 séances · Bonne chance à l'examen ! 🎯
+</div>
+
+</div>
+</body>
+</html>
